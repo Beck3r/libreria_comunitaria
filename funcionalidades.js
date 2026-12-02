@@ -31,11 +31,15 @@
   }
 
   // --- Carrusel de imágenes / destacados ---
+  const carruselContenedor = document.getElementById("carrusel-principal");
   const diapositivas = Array.from(document.querySelectorAll(".carrusel-diapositiva"));
   const indicadores = Array.from(document.querySelectorAll(".indicador-punto"));
   const btnAnterior = document.getElementById("btn-slide-anterior");
   const btnSiguiente = document.getElementById("btn-slide-siguiente");
+
+  const INTERVALO_AUTOPLAY_MS = 3000;
   let indiceActual = 0;
+  let temporizadorAutoplay = null;
 
   function mostrarDiapositiva(nuevoIndice) {
     if (diapositivas.length === 0) return;
@@ -50,12 +54,33 @@
     });
   }
 
+  function detenerAutoplay() {
+    if (temporizadorAutoplay !== null) {
+      clearInterval(temporizadorAutoplay);
+      temporizadorAutoplay = null;
+    }
+  }
+
+  function iniciarAutoplay() {
+    detenerAutoplay();
+    if (diapositivas.length <= 1) return;
+    temporizadorAutoplay = setInterval(() => {
+      mostrarDiapositiva(indiceActual + 1);
+    }, INTERVALO_AUTOPLAY_MS);
+  }
+
   if (btnAnterior) {
-    btnAnterior.addEventListener("click", () => mostrarDiapositiva(indiceActual - 1));
+    btnAnterior.addEventListener("click", () => {
+      mostrarDiapositiva(indiceActual - 1);
+      iniciarAutoplay();
+    });
   }
 
   if (btnSiguiente) {
-    btnSiguiente.addEventListener("click", () => mostrarDiapositiva(indiceActual + 1));
+    btnSiguiente.addEventListener("click", () => {
+      mostrarDiapositiva(indiceActual + 1);
+      iniciarAutoplay();
+    });
   }
 
   indicadores.forEach((punto) => {
@@ -63,9 +88,19 @@
       const indice = Number(punto.dataset.indice);
       if (!Number.isNaN(indice)) {
         mostrarDiapositiva(indice);
+        iniciarAutoplay();
       }
     });
   });
+
+  if (carruselContenedor) {
+    carruselContenedor.addEventListener("mouseenter", detenerAutoplay);
+    carruselContenedor.addEventListener("mouseleave", iniciarAutoplay);
+  }
+
+  // Inicialización del carrusel
+  mostrarDiapositiva(0);
+  iniciarAutoplay();
 
   // --- Gestión de usuarios ---
   function obtenerUsuarios() {

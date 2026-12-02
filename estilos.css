@@ -279,6 +279,109 @@ button[data-accion="siguiente"] {
   margin: 0;
 }
 
+.carrusel-contenedor {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+
+.carrusel-diapositiva {
+  display: none;
+  position: relative;
+  height: 360px;
+}
+
+.carrusel-diapositiva.activa {
+  display: block;
+}
+
+.carrusel-imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.carrusel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 23, 42, 0.92) 10%,
+    rgba(15, 23, 42, 0.55) 60%,
+    rgba(15, 23, 42, 0.25) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding: 2rem;
+}
+
+.carrusel-titulo {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1.25;
+  max-width: 28ch;
+}
+
+.carrusel-descripcion {
+  margin: 0;
+  max-width: 60ch;
+  color: #f1f5f9;
+  font-size: 0.98rem;
+}
+
+.carrusel-controles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.5rem;
+  background-color: #0f172a;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.carrusel-botones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.indicadores-carrusel {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.indicador-punto {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: none;
+  background-color: #64748b;
+  cursor: pointer;
+}
+
+.indicador-punto.activo {
+  background-color: #f59e0b;
+}
+
+@media (max-width: 640px) {
+  .carrusel-diapositiva {
+    height: 320px;
+  }
+
+  .carrusel-overlay {
+    padding: 1.25rem;
+  }
+
+  .carrusel-titulo {
+    font-size: 1.25rem;
+  }
+}
+
 /* Responsividad navegación */
 @media (max-width: 720px) {
   #boton-menu-movil {

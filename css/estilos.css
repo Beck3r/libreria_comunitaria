@@ -1,0 +1,229 @@
+/* =========================================================
+   Estilos CSS compartidos - Librería Comunitaria
+   Autor: Ricardo León Santana
+   ========================================================= */
+
+/* 1. Selector de elemento y variables base compartidas */
+:root {
+  --color-primario: #1f4e5f;
+  --color-primario-oscuro: #153743;
+  --color-acento: #d97706;
+  --color-fondo: #f7f6f2;
+  --color-superficie: #ffffff;
+  --color-texto: #1e293b;
+  --color-texto-suave: #475569;
+  --color-borde: #cbd5e1;
+  --color-error: #b91c1c;
+  --color-exito: #15803d;
+  --radio-borde: 8px;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.5;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-borde);
+  margin: 1rem auto;
+  max-width: 1100px;
+}
+/* 2. Selectores de ID para bloques estructurales */
+#encabezado-principal {
+  background-color: var(--color-primario);
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+}
+
+#pie-pagina {
+  background-color: var(--color-primario-oscuro);
+  color: #e2e8f0;
+  text-align: center;
+  padding: 1.25rem 1rem;
+  margin-top: 2.5rem;
+}
+
+#errores-formulario {
+  color: var(--color-error);
+  font-weight: bold;
+}
+
+/* 3. Maquetación con Flexbox (encabezado, filtros, formularios y botones) */
+.barra-superior {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navegacion-principal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* 4. Selector descendiente */
+.navegacion-principal a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radio-borde);
+}
+
+.navegacion-principal a:hover {
+  background-color: var(--color-primario-oscuro);
+}
+
+.barra-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  background-color: var(--color-superficie);
+  padding: 1rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  margin-bottom: 1.5rem;
+}
+
+.acciones-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* 5. Maquetación con CSS Grid para tarjetas y formulario */
+.grid-catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.tarjeta-libro {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.formulario-libro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  background-color: var(--color-superficie);
+  padding: 1.25rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* Selector descendiente dentro de .campo-grupo */
+.campo-grupo label {
+  font-size: 0.92rem;
+  color: var(--color-texto);
+}
+
+/* 6. Selectores de atributo */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  font-size: 0.95rem;
+  background-color: #ffffff;
+  color: var(--color-texto);
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+select:focus {
+  outline: 2px solid var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+/* Selector de atributo para alternar vista desde JS */
+[data-vista="compacta"] .tarjeta-libro {
+  padding: 0.65rem 0.85rem;
+  background-color: #f8fafc;
+}
+
+/* 7. Botones y estados */
+.btn-principal {
+  background-color: var(--color-primario);
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radio-borde);
+  cursor: pointer;
+}
+
+.btn-principal:hover {
+  background-color: var(--color-primario-oscuro);
+}
+
+.btn-secundario {
+  background-color: #e2e8f0;
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radio-borde);
+  cursor: pointer;
+}
+
+.btn-secundario:hover {
+  background-color: #cbd5e1;
+}
+
+.etiqueta-modalidad {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+/* 8. Tabla de datos del CRUD (solo datos tabulados) */
+.tabla-contenedor {
+  overflow-x: auto;
+  margin-top: 1.5rem;
+}
+
+.tabla-catalogo {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-superficie);
+}
+
+.tabla-catalogo th,
+.tabla-catalogo td {
+  border: 1px solid var(--color-borde);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.tabla-catalogo th {
+  background-color: var(--color-primario);
+  color: #ffffff;
+}

@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+/* Variables CSS */
+>>>>>>> 75d5dfda81bc4db7acf86fffb8448bbf5c8aa108
 :root {
     --color-primario: #0f766e;
     --color-primario-oscuro: #115e59;
@@ -64,6 +68,7 @@ body {
     flex-wrap: wrap;
 }
 
+<<<<<<< HEAD
 .seccion-tabla-usuarios {
     margin-top: 2rem;
     grid-column: 1 / -1;
@@ -137,6 +142,8 @@ body {
     }
 }
 
+=======
+>>>>>>> 75d5dfda81bc4db7acf86fffb8448bbf5c8aa108
 .enlace-nav {
     display: inline-block;
     padding: 0.45rem 0.85rem;

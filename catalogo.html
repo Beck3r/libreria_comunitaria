@@ -37,16 +37,28 @@
       <p>Explora libros para venta, intercambio o donación y filtra según lo que buscas.</p>
 
       <div class="barra-filtros">
-        <label for="input-buscar">Buscar por título o autor</label>
+        <label for="input-buscar">Buscar por título o autor: </label>
         <input type="text" id="input-buscar" placeholder="Ej. Cien años de soledad o García">
 
-        <label for="filtro-modalidad">Modalidad</label>
+        <label for="filtro-modalidad">Modalidad: </label>
         <select id="filtro-modalidad">
           <option value="todos">Todas</option>
           <option value="venta">Venta</option>
           <option value="intercambio">Intercambio</option>
           <option value="donacion">Donación</option>
         </select>
+        
+        <label for="filtro-categoria">Categoría: </label>
+          <select id="filtro-categoria">
+           <option value="todas">Todas las categorías</option>
+           <option value="literatura">Literatura</option>
+            <option value="ciencia-ficcion">Ciencia ficción</option>
+            <option value="historia">Historia</option>
+           <option value="educacion">Educación</option>
+           <option value="tecnologia">Tecnología</option>
+           <option value="desarrollo-personal">Desarrollo personal</option>
+            <option value="otros">Otros</option>
+          </select>
 
         <button type="button" id="btn-limpiar-filtros" class="btn-secundario">Limpiar filtros</button>
         <button type="button" id="btn-toggle-vista" class="btn-secundario">Alternar detalles</button>
@@ -75,6 +87,30 @@
         <div class="campo-grupo">
           <label for="autor-libro">Autor</label>
           <input type="text" id="autor-libro" name="autor" placeholder="Ej. Antoine de Saint-Exupéry">
+        </div>
+        
+        <div class="campo-grupo">
+          <label for="categoria-libro">Categoría</label>
+            <select id="categoria-libro" name="categoria">
+              <option value="">Selecciona una categoría</option>
+              <option value="literatura">Literatura</option>
+              <option value="ciencia-ficcion">Ciencia ficción</option>
+              <option value="historia">Historia</option>
+              <option value="educacion">Educación</option>
+              <option value="tecnologia">Tecnología</option>
+              <option value="desarrollo-personal">Desarrollo personal</option>
+              <option value="otros">Otros</option>
+            </select>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="propietario-libro">Nombre del propietario</label>
+          <input type="text" id="propietario-libro" name="propietario" placeholder="Ej. Ricardo León">
+        </div>
+
+        <div class="campo-grupo">
+           <label for="correo-propietario">Correo electrónico</label>
+            <input type="text" id="correo-propietario" name="correo" placeholder="Ej. usuario@gmail.com">
         </div>
 
         <div class="campo-grupo">
@@ -125,6 +161,9 @@
             <tr>
               <th>Título</th>
               <th>Autor</th>
+              <th>Categoría</th>
+              <th>Propietario</th>
+              <th>Correo</th>
               <th>Modalidad</th>
               <th>Estado</th>
               <th>Fecha</th>

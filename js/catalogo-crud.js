@@ -8,6 +8,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const inputId = document.getElementById("libro-id");
   const inputTitulo = document.getElementById("titulo-libro");
   const inputAutor = document.getElementById("autor-libro");
+  const selectCategoria = document.getElementById("categoria-libro");
+  const inputPropietario = document.getElementById("propietario-libro");
+  const inputCorreo = document.getElementById("correo-propietario");
   const radiosModalidad = document.querySelectorAll('input[name="modalidad"]');
   const selectEstado = document.getElementById("estado-libro");
   const inputFecha = document.getElementById("fecha-ingreso");
@@ -40,6 +43,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const errores = [];
     const titulo = inputTitulo.value.trim();
     const autor = inputAutor.value.trim();
+    const categoria = selectCategoria.value;
+    const propietario = inputPropietario.value.trim();
+    const correo = inputCorreo.value.trim();
     const modalidad = obtenerModalidadSeleccionada();
     const estado = selectEstado.value;
     const fecha = inputFecha.value;
@@ -53,6 +59,18 @@ document.addEventListener("DOMContentLoaded", () => {
     if (autor.length < 3) {
       errores.push("El nombre del autor debe tener al menos 3 caracteres.");
     }
+    if (!categoria) {
+       errores.push("Selecciona una categoría para el libro.");
+      }
+
+    if (propietario.length < 3) {
+      errores.push("El nombre del propietario debe tener al menos 3 caracteres.");
+    }
+    const expresionCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    
+    if (!expresionCorreo.test(correo)) {
+      errores.push("Ingresa un correo electrónico válido.");
+    }
 
     if (!modalidad) {
       errores.push("Selecciona una modalidad (Venta, Intercambio o Donación).");
@@ -64,10 +82,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!fecha) {
       errores.push("Ingresa la fecha de registro.");
+    } else {
+      const fechaSeleccionada = new Date(fecha + "T00:00:00");
+      const hoy = new Date();
+      hoy.setHours(0, 0, 0, 0);
+
+      if (Number.isNaN(fechaSeleccionada.getTime())) {
+        errores.push("La fecha ingresada no es válida.");
+      } else if (fechaSeleccionada > hoy) {
+        errores.push("La fecha de registro no puede ser futura.");
+      }
     }
 
-    if (precioTexto === "" || Number.isNaN(precio) || precio < 0) {
-      errores.push("El precio debe ser un número válido mayor o igual a 0.");
+
+    if (precioTexto === "" || !Number.isFinite(precio) || precio < 0) {
+        errores.push("El precio debe ser un número válido mayor o igual a 0.");
+    } else if (!/^\d+(\.\d{1,2})?$/.test(precioTexto)) {
+       errores.push("El precio debe tener máximo dos decimales.");
     } else if (modalidad === "venta" && precio <= 0) {
       errores.push("Para la modalidad Venta, el precio debe ser mayor a 0.");
     } else if ((modalidad === "donacion" || modalidad === "intercambio") && precio !== 0) {
@@ -105,6 +136,9 @@ document.addEventListener("DOMContentLoaded", () => {
     inputId.value = libro.id;
     inputTitulo.value = libro.titulo;
     inputAutor.value = libro.autor;
+    selectCategoria.value = libro.categoria || "";
+    inputPropietario.value = libro.propietario || "";
+    inputCorreo.value = libro.correo || "";
 
     radiosModalidad.forEach((radio) => {
       radio.checked = radio.value === libro.modalidad;
@@ -144,7 +178,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (libros.length === 0) {
       const filaVacia = document.createElement("tr");
       const celda = document.createElement("td");
-      celda.colSpan = 8;
+      celda.colSpan = 11;
       celda.textContent = "No hay libros registrados en el catálogo.";
       filaVacia.appendChild(celda);
       cuerpoTabla.appendChild(filaVacia);
@@ -154,15 +188,24 @@ document.addEventListener("DOMContentLoaded", () => {
     libros.forEach((libro) => {
       const fila = document.createElement("tr");
 
-      fila.innerHTML = `
-        <td>${libro.titulo}</td>
-        <td>${libro.autor}</td>
-        <td>${formatearModalidad(libro.modalidad)}</td>
-        <td>${formatearEstado(libro.estado)}</td>
-        <td>${libro.fecha}</td>
-        <td>$${Number(libro.precio).toFixed(2)}</td>
-        <td>${libro.disponible ? "Sí" : "No"}</td>
-      `;
+      const datos = [
+        libro.titulo,
+        libro.autor,
+        libro.categoria || "Sin categoría",
+        libro.propietario || "No registrado",
+        libro.correo || "No registrado",
+        formatearModalidad(libro.modalidad),
+        formatearEstado(libro.estado),
+        libro.fecha,
+        `$${Number(libro.precio).toFixed(2)}`,
+        libro.disponible ? "Sí" : "No"
+      ];
+
+      datos.forEach((valor) => {
+      const celda = document.createElement("td");
+      celda.textContent = valor;
+      fila.appendChild(celda);
+      });
 
       const celdaAcciones = document.createElement("td");
       celdaAcciones.className = "acciones-formulario";
@@ -204,6 +247,9 @@ document.addEventListener("DOMContentLoaded", () => {
       id: idEdicion || Date.now(),
       titulo: inputTitulo.value.trim(),
       autor: inputAutor.value.trim(),
+      categoria: selectCategoria.value,
+      propietario: inputPropietario.value.trim(),
+      correo: inputCorreo.value.trim(),
       modalidad: obtenerModalidadSeleccionada(),
       estado: selectEstado.value,
       fecha: inputFecha.value,

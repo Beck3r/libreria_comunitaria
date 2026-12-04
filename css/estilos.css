@@ -1,229 +1,623 @@
+
 /* =========================================================
-   Estilos CSS compartidos - Librería Comunitaria
+   ESTILOS CSS COMPARTIDOS - LIBRERÍA COMUNITARIA
    Autor: Ricardo León Santana
    ========================================================= */
 
-/* 1. Selector de elemento y variables base compartidas */
+/* 1. VARIABLES CSS */
 :root {
-  --color-primario: #1f4e5f;
-  --color-primario-oscuro: #153743;
-  --color-acento: #d97706;
-  --color-fondo: #f7f6f2;
-  --color-superficie: #ffffff;
-  --color-texto: #1e293b;
-  --color-texto-suave: #475569;
-  --color-borde: #cbd5e1;
-  --color-error: #b91c1c;
-  --color-exito: #15803d;
-  --radio-borde: 8px;
+    --color-primario: #0f766e;
+    --color-primario-oscuro: #115e59;
+    --color-acento: #f59e0b;
+    --color-fondo: #f8fafc;
+    --color-superficie: #ffffff;
+    --color-texto: #1e293b;
+    --color-texto-suave: #475569;
+    --color-borde: #cbd5e1;
+    --color-peligro: #b91c1c;
+    --color-error: #b91c1c;
+    --color-exito: #15803d;
+    --radio-borde: 10px;
+}
+
+/* 2. SELECTORES GENERALES */
+* {
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: var(--color-fondo);
-  color: var(--color-texto);
-  line-height: 1.5;
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.5;
 }
 
 hr {
-  border: 0;
-  border-top: 1px solid var(--color-borde);
-  margin: 1rem auto;
-  max-width: 1100px;
+    border: 0;
+    border-top: 1px solid var(--color-borde);
+    margin: 1rem auto;
+    max-width: 1100px;
 }
-/* 2. Selectores de ID para bloques estructurales */
+
+/* 3. ENCABEZADO Y NAVEGACIÓN */
 #encabezado-principal {
-  background-color: var(--color-primario);
-  color: #ffffff;
-  padding: 1rem 1.5rem;
+    background-color: #0f172a;
+    color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--color-acento);
+    padding: 1rem 1.5rem;
 }
 
-#pie-pagina {
-  background-color: var(--color-primario-oscuro);
-  color: #e2e8f0;
-  text-align: center;
-  padding: 1.25rem 1rem;
-  margin-top: 2.5rem;
+#encabezado-principal .contenedor-nav {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0.9rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
 }
 
-#errores-formulario {
-  color: var(--color-error);
-  font-weight: bold;
-}
-
-/* 3. Maquetación con Flexbox (encabezado, filtros, formularios y botones) */
 .barra-superior {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.marca-sitio,
+.marca-sitio:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.lista-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.enlace-nav {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    color: #e2e8f0;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.enlace-nav:hover,
+.enlace-nav.activo {
+    background-color: var(--color-primario);
+    color: #ffffff;
 }
 
 .navegacion-principal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
-/* 4. Selector descendiente */
 .navegacion-principal a {
-  color: #ffffff;
-  text-decoration: none;
-  padding: 0.4rem 0.75rem;
-  border-radius: var(--radio-borde);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radio-borde);
 }
 
 .navegacion-principal a:hover {
-  background-color: var(--color-primario-oscuro);
+    background-color: var(--color-primario);
 }
+
+a[data-tipo="marca"] {
+    letter-spacing: 0.3px;
+}
+
+#boton-menu-movil {
+    display: none;
+}
+
+/* 4. CONTENEDORES PRINCIPALES */
+.contenedor-principal {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 1.75rem 1.25rem 3rem;
+}
+
+.tarjeta-panel {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.lista-pasos {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    color: var(--color-texto-suave);
+}
+
+.acciones-rapidas,
+.fila-botones {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.1rem;
+}
+
+/* 5. BARRA DE FILTROS */
 
 .barra-filtros {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 1rem;
-  background-color: var(--color-superficie);
-  padding: 1rem;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-borde);
-  margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
 }
 
-.acciones-formulario {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1rem;
+.barra-filtros label {
+    display: flex;
+    align-items: center;
+    margin: 0;
 }
 
-/* 5. Maquetación con CSS Grid para tarjetas y formulario */
+.barra-filtros input,
+.barra-filtros select {
+    margin: 0;
+    vertical-align: middle;
+}
+
+
+/* 6. CATÁLOGO DE LIBROS */
 .grid-catalogo {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
 }
 
 .tarjeta-libro {
-  background-color: var(--color-superficie);
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-borde);
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.5rem;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
 }
 
+[data-vista="compacta"] .tarjeta-libro {
+    padding: 0.65rem 0.85rem;
+    background-color: #f8fafc;
+}
+
+/* 7. FORMULARIOS */
 .formulario-libro {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
-  background-color: var(--color-superficie);
-  padding: 1.25rem;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-borde);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    background-color: var(--color-superficie);
+    padding: 1.25rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
 }
 
 .campo-grupo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
 }
 
-/* Selector descendiente dentro de .campo-grupo */
 .campo-grupo label {
-  font-size: 0.92rem;
-  color: var(--color-texto);
+    font-size: 0.92rem;
+    color: var(--color-texto);
+    font-weight: 600;
 }
 
-/* 6. Selectores de atributo */
 input[type="text"],
 input[type="number"],
 input[type="date"],
 select {
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-borde);
-  font-size: 0.95rem;
-  background-color: #ffffff;
-  color: var(--color-texto);
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    font-size: 0.95rem;
+    background-color: #ffffff;
+    color: var(--color-texto);
+    max-width: 100%;
 }
 
 input[type="text"]:focus,
 input[type="number"]:focus,
 input[type="date"]:focus,
 select:focus {
-  outline: 2px solid var(--color-primario);
-  border-color: var(--color-primario);
+    outline: 2px solid var(--color-primario);
+    outline-offset: 1px;
+    border-color: var(--color-primario);
 }
 
-/* Selector de atributo para alternar vista desde JS */
-[data-vista="compacta"] .tarjeta-libro {
-  padding: 0.65rem 0.85rem;
-  background-color: #f8fafc;
+.acciones-formulario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
 }
 
-/* 7. Botones y estados */
-.btn-principal {
-  background-color: var(--color-primario);
-  color: #ffffff;
-  border: none;
-  padding: 0.6rem 1rem;
-  border-radius: var(--radio-borde);
-  cursor: pointer;
+#errores-formulario {
+    color: var(--color-error);
+    font-weight: bold;
 }
 
-.btn-principal:hover {
-  background-color: var(--color-primario-oscuro);
+/* 8. FORMULARIO DE USUARIOS */
+.caja-perfil {
+    background-color: #f1f5f9;
+    border-left: 4px solid var(--color-primario);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
 }
 
-.btn-secundario {
-  background-color: #e2e8f0;
-  color: var(--color-texto);
-  border: 1px solid var(--color-borde);
-  padding: 0.6rem 1rem;
-  border-radius: var(--radio-borde);
-  cursor: pointer;
+.subtitulo-bloque {
+    margin: 0 0 0.4rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-texto-suave);
+    font-weight: 700;
 }
 
-.btn-secundario:hover {
-  background-color: #cbd5e1;
+.dato-perfil {
+    margin: 0.2rem 0;
+    font-size: 0.95rem;
+}
+
+.formulario-usuario .grupo-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+}
+
+.formulario-usuario label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.formulario-usuario input,
+.formulario-usuario select {
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background-color: #ffffff;
+}
+
+.formulario-usuario input:focus,
+.formulario-usuario select:focus {
+    outline: 2px solid var(--color-primario);
+    outline-offset: 1px;
+}
+
+.mensaje-feedback {
+    min-height: 1.25rem;
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.mensaje-feedback.error {
+    color: var(--color-peligro);
+}
+
+.mensaje-feedback.exito {
+    color: var(--color-primario-oscuro);
+}
+
+.estado-usuario {
+    font-size: 0.875rem;
+    background-color: #1e293b;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    color: #ffffff;
+}
+
+/* 9. BOTONES */
+.btn-principal,
+.boton-principal {
+    background-color: var(--color-primario);
+    color: #ffffff;
+    border: 1px solid transparent;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-principal:hover,
+.boton-principal:hover {
+    background-color: var(--color-primario-oscuro);
+}
+
+.btn-secundario,
+.boton-secundario {
+    background-color: #e2e8f0;
+    color: var(--color-texto);
+    border: 1px solid var(--color-borde);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-secundario:hover,
+.boton-secundario:hover {
+    background-color: #cbd5e1;
+}
+
+.boton-peligro {
+    background-color: #fee2e2;
+    color: var(--color-peligro);
+    border: 1px solid #fca5a5;
+    padding: 0.55rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.boton-peligro:hover {
+    background-color: #fecaca;
+}
+
+.boton-control {
+    background-color: #1e293b;
+    color: #ffffff;
+    border: 1px solid #475569;
+    padding: 0.4rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+button[data-accion="siguiente"] {
+    border-color: var(--color-acento);
+}
+
+.etiqueta-destacado {
+    align-self: flex-start;
+    background-color: rgba(255, 255, 255, 0.16);
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
 }
 
 .etiqueta-modalidad {
-  display: inline-block;
-  width: fit-content;
-  font-size: 0.8rem;
-  font-weight: bold;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  background-color: #fef3c7;
-  color: #92400e;
+    display: inline-block;
+    width: fit-content;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background-color: #fef3c7;
+    color: #92400e;
 }
 
-/* 8. Tabla de datos del CRUD (solo datos tabulados) */
+/* 10. TABLA DEL CRUD */
 .tabla-contenedor {
-  overflow-x: auto;
-  margin-top: 1.5rem;
+    overflow-x: auto;
+    margin-top: 1.5rem;
 }
 
 .tabla-catalogo {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: var(--color-superficie);
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-superficie);
 }
 
 .tabla-catalogo th,
 .tabla-catalogo td {
-  border: 1px solid var(--color-borde);
-  padding: 0.65rem 0.75rem;
-  text-align: left;
-  font-size: 0.92rem;
+    border: 1px solid var(--color-borde);
+    padding: 0.65rem 0.75rem;
+    text-align: left;
+    font-size: 0.92rem;
 }
 
 .tabla-catalogo th {
-  background-color: var(--color-primario);
-  color: #ffffff;
+    background-color: var(--color-primario);
+    color: #ffffff;
+}
+
+/* 11. CARRUSEL */
+.carrusel-contenedor {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #0f172a;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+
+.carrusel-imagen {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.carrusel-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(15, 23, 42, 0.92) 10%,
+        rgba(15, 23, 42, 0.55) 60%,
+        rgba(15, 23, 42, 0.25) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    padding: 2rem;
+}
+
+.carrusel-titulo {
+    margin: 0;
+    font-size: 1.55rem;
+    line-height: 1.25;
+    max-width: 28ch;
+}
+
+.carrusel-descripcion {
+    margin: 0;
+    max-width: 60ch;
+    color: #f1f5f9;
+    font-size: 0.98rem;
+}
+
+.carrusel-controles {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.5rem;
+    background-color: #0f172a;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.carrusel-botones,
+.indicadores-carrusel {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.indicador-punto {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: none;
+    background-color: #64748b;
+    cursor: pointer;
+}
+
+.indicador-punto.activo {
+    background-color: var(--color-acento);
+}
+
+.carrusel-diapositiva {
+    display: block;
+    position: absolute;
+    inset: 0;
+    height: 360px;
+    opacity: 0;
+    transform: translateX(40px);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.5s ease,
+        visibility 0.5s ease;
+    z-index: 1;
+}
+
+.carrusel-diapositiva.activa {
+    position: relative;
+    opacity: 1;
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 2;
+}
+
+/* 12. PIE DE PÁGINA */
+#pie-pagina {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    padding: 1.5rem 1.25rem;
+    margin-top: 2.5rem;
+}
+
+#pie-pagina .contenedor-footer {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+}
+
+#pie-pagina p {
+    margin: 0;
+}
+
+/* 13. RESPONSIVIDAD */
+@media (max-width: 720px) {
+    #boton-menu-movil {
+        display: inline-flex;
+    }
+
+    #menu-navegacion {
+        display: none;
+        width: 100%;
+    }
+
+    #menu-navegacion.abierto {
+        display: block;
+    }
+
+    .lista-menu {
+        flex-direction: column;
+    }
+
+    .barra-superior {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navegacion-principal {
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .carrusel-diapositiva {
+        height: 320px;
+    }
+
+    .carrusel-overlay {
+        padding: 1.25rem;
+    }
+
+    .carrusel-titulo {
+        font-size: 1.25rem;
+    }
+
+    .formulario-libro {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-catalogo {
+        grid-template-columns: 1fr;
+    }
 }

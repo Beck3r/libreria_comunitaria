@@ -1,4 +1,3 @@
-let transacciones = JSON.parse(localStorage.getItem('lc_transacciones')) || [];
 
 const formulario = document.getElementById('formulario');
 const idInput = document.getElementById('id');
@@ -26,6 +25,9 @@ preguntas.forEach(function (boton) {
     });
 });
 
+if (formulario) {
+    let transacciones = JSON.parse(localStorage.getItem('lc_transacciones')) || [];
+
 document.getElementById('btnNuevo').addEventListener('click', function () {
     limpiarFormulario();
     // Usar el perfil activo del inicio como sugerencia, sin exigir iniciar sesión.
@@ -38,6 +40,7 @@ document.getElementById('btnCancelar').addEventListener('click', function () {
     limpiarFormulario();
     formulario.style.display = 'none';
 });
+
 formulario.addEventListener('submit', guardar);
 buscador.addEventListener('input', buscar);
 libro.addEventListener('input', validarLibro);
@@ -213,4 +216,6 @@ function eliminar(id) {
     }
     buscar();
 }
+
 actualizarTabla(transacciones);
+}

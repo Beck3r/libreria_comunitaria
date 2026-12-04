@@ -17,6 +17,7 @@
 
 .venta-paso:hover, .venta-entrega-tarjeta:hover {
     transform: translateY(-4px);
+    border-color: var(--color-primario);
 }
 
 .venta-paso-numero {

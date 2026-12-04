@@ -33,6 +33,7 @@ document.getElementById('btnNuevo').addEventListener('click', function () {
     if (usuario && usuario.nombre) cliente.value = usuario.nombre;
     formulario.style.display = 'block';
 });
+
 document.getElementById('btnCancelar').addEventListener('click', function () {
     limpiarFormulario();
     formulario.style.display = 'none';
@@ -62,8 +63,15 @@ function validarTipo() {
     return validar('tipo', tipo.value !== '', 'Seleccione un tipo.');
 }
 function validarLibro() {
-    return validar('libro', libro.value.trim().length > 0, 'Ingrese el título del libro.');
+    const tituloLibro = libro.value.trim();
+
+    return validar(
+        'libro',
+        tituloLibro.length >= 2,
+        'Ingrese un título de al menos 2 caracteres.'
+    );
 }
+
 function validarCliente() {
     return validar('cliente', /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+$/.test(cliente.value.trim()) && cliente.value.trim().length >= 3, 'Ingrese un nombre válido.');
 }
@@ -71,7 +79,7 @@ function validarFecha() {
     return validar('fecha', fecha.value !== '' && new Date(fecha.value + 'T00:00:00') <= new Date(), 'Ingrese una fecha válida que no sea futura.');
 }
 function validarPrecio() {
-    return validar('precio', precio.value !== '' && Number(precio.value) > 0 && Number(precio.value) <= 1000, 'Ingrese un precio entre $0.01 y $1000.');
+    return validar('precio', precio.value !== '' && Number(precio.value) > 0 && Number(precio.value) <= 1000, 'Ingrese un precio entre $0.01 y $100.');
 }
 function validarMetodo() {
     return validar('metodo', document.querySelector('input[name="metodo"]:checked') !== null, 'Seleccione un método de pago.');
@@ -111,7 +119,8 @@ function limpiarFormulario() {
 // CREAR Y ACTUALIZAR
 function guardar(e) {
     e.preventDefault();
-    const validaciones = [validarTipo(), validarLibro(), validarCliente(), validarFecha(), validarPrecio(), validarMetodo(), validarEntrega(), validarEstado(), validarConfirmacion()];
+    const validaciones = [validarTipo(), validarLibro(), validarCliente(), validarFecha(), validarPrecio(), 
+        validarMetodo(), validarEntrega(), validarEstado(), validarConfirmacion()];
     if (validaciones.includes(false)) return;
     const datos = {
         id: Date.now(), tipo: tipo.value, libro: libro.value.trim(), cliente: cliente.value.trim(),

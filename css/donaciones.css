@@ -1,4 +1,4 @@
-/* Estilos de Donaciones e Intercambios (usa las variables de estilos.css) */
+/* Estilos de Donaciones e Intercambios usa las variables de estilos.css */
 .seccion-bienvenida {
     background-color: #ffffff;
     border: 1px solid #e2e8f0;
@@ -163,8 +163,15 @@
     margin: 0;
 }
 
+.grid-donaciones > section:first-child {
+    position: sticky;
+    top: 90px;
+}
+
+
 @media (max-width: 820px) {
     .grid-donaciones {
         grid-template-columns: 1fr;
     }
+    
 }

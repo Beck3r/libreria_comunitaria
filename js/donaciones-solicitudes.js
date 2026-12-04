@@ -161,7 +161,7 @@
     evento.preventDefault();
     limpiarErrores();
 
-    const errores = window.DonacionesValidaciones.validar(leerValores());
+    const errores = window.DonacionesValidaciones.validar(leerValores(), obtenerSolicitudes());
     const nombresConError = Object.keys(errores);
 
     if (nombresConError.length > 0) {

@@ -1,7 +1,7 @@
 // Validaciones del formulario de solicitudes
 // Recibe los valores y devuelve un objeto con los errores  campo: mensaje
 window.DonacionesValidaciones = {
-  validar(valores) {
+  validar(valores, solicitudesExistentes = []) {
     const errores = {};
 
     const nombre = valores.nombre.trim();
@@ -44,7 +44,24 @@ window.DonacionesValidaciones = {
     if (!valores.normas) {
       errores.normas = "Debes aceptar las normas para continuar.";
     }
+           // Validaciones contra solicitudes ya enviadas (solo las pendientes)
+    if (!errores.correo) {
+      const pendientesDelCorreo = solicitudesExistentes.filter(
+        (s) =>
+          s.estado === "Pendiente" &&
+          s.correo.toLowerCase() === correo.toLowerCase()
+      );
 
+      const mismoLibro = pendientesDelCorreo.some(
+        (s) => s.libro.toLowerCase() === libro.toLowerCase()
+      );
+
+      if (mismoLibro) {
+        errores.libro = "Ya tienes una solicitud pendiente para este libro.";
+      } else if (pendientesDelCorreo.length >= 3) {
+        errores.correo = "Este correo ya tiene 3 solicitudes pendientes.";
+      }
+    }
     return errores;
   }
 };

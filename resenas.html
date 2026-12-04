@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Nathaly Reyes Orellana" />
+  <title>Communy-Books | Reseñas y Recomendaciones</title>
+
+  <link rel="stylesheet" href="css/estilos.css" />
+  <link rel="icon" href="img/libros.png" />
+
+  <style>
+    /* Estilos internos */
+    .seccion-resenas-modulo {
+      padding: 1.5rem 0;
+    }
+
+    .caja-resenas {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .encabezado-seccion-resenas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .barra-filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .grupo-botones-estrellas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .boton-filtro-estrella {
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .boton-filtro-estrella.activo {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .controles-busqueda-filtro {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .grid-resenas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .tarjeta-resena {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .estrellas-valoracion {
+      color: #f59e0b;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .etiqueta-modalidad {
+      display: inline-block;
+      background-color: #fef3c7;
+      color: #92400e;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .panel-recomendaciones {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .grid-crud-resenas {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .grupo-campo-crud {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .grupo-campo-crud label {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .grupo-campo-crud input[type="text"],
+    .grupo-campo-crud input[type="number"],
+    .grupo-campo-crud input[type="date"],
+    .grupo-campo-crud select,
+    .grupo-campo-crud textarea {
+      padding: 0.55rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #0f172a;
+      background-color: #ffffff;
+    }
+
+    .grupo-radios-crud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 0.45rem 0;
+    }
+
+    .grupo-radios-crud label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 500;
+      color: #1e293b;
+      cursor: pointer;
+    }
+
+    .error-campo-texto {
+      color: #b91c1c;
+      font-size: 0.82rem;
+      min-height: 1rem;
+    }
+
+    .fila-checkbox-crud {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mensaje-error-crud {
+      color: #b91c1c;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .mensaje-exito-crud {
+      color: #065f46;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .tabla-resenas-crud {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .tabla-resenas-crud th,
+    .tabla-resenas-crud td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.65rem 0.5rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .tabla-resenas-crud th {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .tabla-resenas-crud tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .acciones-fila-crud {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini-editar {
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid #0f172a;
+      background-color: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .btn-mini-eliminar {
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid #dc2626;
+      background-color: #dc2626;
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .contenedor-tabla-scroll {
+      overflow-x: auto;
+    }
+
+    /* Selectores descendentes y de atributo */
+    .barra-filtros input[type="search"],
+    .barra-filtros select {
+      padding: 0.45rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+
+    .tarjeta-resena p {
+      margin: 0;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .oculto {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .grid-crud-resenas {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-pagina="resenas">
+
+  <header id="encabezado-principal">
+    <div class="contenedor-nav">
+      <a href="index.html" class="marca-sitio" data-tipo="marca">
+        <span class="icono-marca" style="color: #f59e0b; font-weight: 800;">&#9733;</span>
+        <span>LibroVecino</span>
+      </a>
+
+      <button
+        type="button"
+        id="boton-menu-movil"
+        class="boton-secundario"
+        aria-expanded="false"
+        aria-controls="menu-navegacion"
+      >
+        Menú
+      </button>
+
+      <nav id="menu-navegacion" class="menu" aria-label="Navegación principal">
+        <ul class="lista-menu">
+          <li><a href="index.html" class="enlace-nav" data-seccion="inicio">Inicio</a></li>
+          <li><a href="catalogo.html" class="enlace-nav" data-seccion="catalogo">Libros Disponibles</a></li>
+          <li><a href="publicar.html" class="enlace-nav" data-seccion="publicar">Publicar / Donar</a></li>
+          <li><a href="resenas.html" class="enlace-nav activo" data-seccion="resenas">Reseñas</a></li>
+        </ul>
+      </nav>
+
+      <div id="estado-usuario-header" class="estado-usuario" style="display: flex; align-items: center; gap: 0.5rem;">
+        <span id="etiqueta-usuario-actual">Invitado</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="contenedor-principal">
+    <section class="caja-resenas seccion-resenas-modulo" aria-labelledby="titulo-resenas">
+      <div class="encabezado-seccion-resenas">
+        <div>
+          <h1 id="titulo-resenas" style="margin: 0; color: #0f172a;">
+            Reseñas y Recomendaciones de Lectura
+          </h1>
+          <p class="texto-intro" style="margin-bottom: 0;">
+            Filtra opiniones por valoración, busca por título o lector y consulta las recomendaciones de la comunidad.
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <button type="button" id="btn-toggle-recomendaciones" class="boton-secundario">
+            Ocultar recomendaciones
+          </button>
+          <a href="#sec-crud-resenas" class="boton-principal">Gestionar reseñas (CRUD)</a>
+        </div>
+      </div>
+
+      <!-- Controles de filtro por valoración y búsqueda -->
+      <div id="controles-filtro-resenas" class="barra-filtros" aria-label="Filtros de reseñas">
+        <div id="botones-valoracion" class="grupo-botones-estrellas" role="group" aria-label="Filtrar por estrellas">
+          <button type="button" class="boton-filtro-estrella activo" data-valoracion="todas">Todas</button>
+          <button type="button" class="boton-filtro-estrella" data-valoracion="5">5 &#9733;</button>
+          <button type="button" class="boton-filtro-estrella" data-valoracion="4">4 &#9733;</button>
+          <button type="button" class="boton-filtro-estrella" data-valoracion="3">3 &#9733;</button>
+          <button type="button" class="boton-filtro-estrella" data-valoracion="baja">1-2 &#9733;</button>
+        </div>
+
+        <div class="controles-busqueda-filtro">
+          <label for="select-filtro-valoracion" class="oculto">Valoración mínima o exacta</label>
+          <select id="select-filtro-valoracion" name="filtroValoracion">
+            <option value="todas">Todas las valoraciones</option>
+            <option value="5">Solo 5 estrellas</option>
+            <option value="4">Solo 4 estrellas</option>
+            <option value="3">Solo 3 estrellas</option>
+            <option value="baja">1 a 2 estrellas</option>
+          </select>
+
+          <label for="input-buscar-resena" class="oculto">Buscar reseña</label>
+          <input
+            type="search"
+            id="input-buscar-resena"
+            name="buscarResena"
+            placeholder="Buscar libro o lector..."
+          />
+
+          <button type="button" id="btn-limpiar-filtros" class="boton-secundario">Limpiar</button>
+        </div>
+      </div>
+
+      <p id="contador-resenas" style="font-weight: 600; color: #334155; margin-bottom: 1rem;"></p>
+
+      <!-- Listado dinámico de reseñas -->
+      <div id="contenedor-lista-resenas" class="grid-resenas"></div>
+
+      <!-- Bloque de recomendaciones con opción mostrar/ocultar -->
+      <aside id="panel-recomendaciones" class="panel-recomendaciones" aria-label="Recomendaciones de la comunidad">
+        <h2 style="margin-top: 0; color: #0f172a;">Recomendaciones destacadas del mes</h2>
+        <ul class="lista-pasos" style="margin-bottom: 0;">
+          <li><strong>Lectura ágil para intercambio:</strong> novelas cortas y cuentos de autores latinoamericanos.</li>
+          <li><strong>Textos académicos y divulgación:</strong> revisa el estado del ejemplar y el comentario del lector anterior.</li>
+          <li><strong>¿Ya terminaste un libro?</strong> Registra tu reseña en el formulario inferior para ayudar a otros vecinos.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <hr />
+
+    <!-- PARTE 2: CRUD con JavaScript -->
+    <section id="sec-crud-resenas" class="caja-resenas seccion-resenas-modulo" aria-labelledby="titulo-form-resena">
+      <div class="grid-crud-resenas">
+        <div class="tarjeta-panel">
+          <h2 id="titulo-form-resena" style="margin-top: 0;">Registrar / Editar Reseña</h2>
+
+          <div id="alerta-error-crud" class="mensaje-error-crud" role="alert"></div>
+          <div id="alerta-exito-crud" class="mensaje-exito-crud" role="status"></div>
+
+          <form id="form-crud-resenas" novalidate>
+            <input type="hidden" id="campo-id-resena" name="idResena" />
+
+            <div class="grupo-campo-crud">
+              <label for="campo-titulo-libro">1. Título del libro</label>
+              <input type="text" id="campo-titulo-libro" name="tituloLibro" placeholder="Ej. Cien años de soledad" />
+              <span id="error-titulo-libro" class="error-campo-texto"></span>
+            </div>
+
+            <div class="grupo-campo-crud">
+              <label for="campo-autor-libro">2. Autor del libro</label>
+              <input type="text" id="campo-autor-libro" name="autorLibro" placeholder="Ej. Gabriel García Márquez" />
+              <span id="error-autor-libro" class="error-campo-texto"></span>
+            </div>
+
+            <div class="grupo-campo-crud">
+              <label for="campo-lector-resena">3. Nombre del lector</label>
+              <input type="text" id="campo-lector-resena" name="lectorResena" placeholder="Ej. Valeria Mendoza" />
+              <span id="error-lector-resena" class="error-campo-texto"></span>
+            </div>
+
+            <div class="grupo-campo-crud">
+              <label for="campo-valoracion-resena">4. Valoración (número entero del 1 al 5)</label>
+              <input type="number" id="campo-valoracion-resena" name="valoracionResena" placeholder="Ej. 5" />
+              <span id="error-valoracion-resena" class="error-campo-texto"></span>
+            </div>
+
+            <div class="grupo-campo-crud">
+              <label for="campo-modalidad-resena">5. Modalidad de lectura o intercambio</label>
+              <select id="campo-modalidad-resena" name="modalidadResena">
+                <option value="">-- Selecciona una modalidad --</option>
+                <option value="Intercambio">Intercambio</option>
+                <option value="Donación">Donación</option>
+                <option value="Venta económica">Venta económica</option>
+                <option value="Lectura comunitaria">Lectura comunitaria</option>
+              </select>
+              <span id="error-modalidad-resena" class="error-campo-texto"></span>
+            </div>
+
+            <div class="grupo-campo-crud">
+              <span><strong>6. Estado físico del ejemplar</strong></span>
+              <div class="grupo-radios-crud" role="radiogroup" aria-label="Estado físico del ejemplar">
+                <label><input type="radio" name="estadoEjemplar" value="Excelente" /> Excelente</label>
+                <label><input type="radio" name="estadoEjemplar" value="Bueno" /> Bueno</label>
+                <label><input type="radio" name="estadoEjemplar" value="Regular" /> Regular</label>
+              </div>
+              <span id="error-estado-ejemplar" class="error-campo-texto"></span>
+            </div>
+
+            <div class="grupo-campo-crud">
+              <label for="campo-fecha-resena">7. Fecha de reseña (AAAA-MM-DD)</label>
+              <input type="date" id="campo-fecha-resena" name="fechaResena" />
+              <span id="error-fecha-resena" class="error-campo-texto"></span>
+            </div>
+
+            <div class="grupo-campo-crud">
+              <label for="campo-comentario-resena">8. Comentario de la reseña</label>
+              <textarea
+                id="campo-comentario-resena"
+                name="comentarioResena"
+                rows="3"
+                placeholder="Escribe tu opinión sobre el libro o el estado del ejemplar..."
+              ></textarea>
+              <span id="error-comentario-resena" class="error-campo-texto"></span>
+            </div>
+
+            <div class="fila-checkbox-crud">
+              <input type="checkbox" id="campo-recomienda-libro" name="recomiendaLibro" checked />
+              <label for="campo-recomienda-libro" style="font-weight: 500; margin: 0;">
+                Recomiendo este libro a otros lectores de la comunidad
+              </label>
+            </div>
+
+            <div class="fila-botones">
+              <button type="submit" id="btn-guardar-resena" class="boton-principal">Guardar reseña</button>
+              <button type="button" id="btn-cancelar-edicion" class="boton-secundario">Limpiar formulario</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="tarjeta-panel">
+          <h2 id="titulo-tabla-resenas" style="margin-top: 0;">Reseñas Registradas</h2>
+          <div id="lista-crud-resenas" class="contenedor-tabla-scroll"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pie-pagina">
+    <div class="contenedor-footer">
+      <p>Communy-Books &mdash; Plataforma Comunitaria de Intercambio, Venta y Donación de Libros.</p>
+    </div>
+  </footer>
+
+  <script src="javascript/paginas/resenas.js"></script>
+</body>
+</html>

@@ -384,6 +384,81 @@ button[data-accion="siguiente"] {
     z-index: 2;
 }
 
+
+.seccion-tabla-usuarios {
+    margin-top: 2rem;
+    grid-column: 1 / -1;
+}
+
+.contenedor-tabla {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 1rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    background-color: var(--color-superficie);
+}
+
+.tabla-usuarios {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.92rem;
+    color: var(--color-texto);
+}
+
+.tabla-usuarios thead th {
+    background-color: var(--color-fondo);
+    color: var(--color-texto-suave);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.8rem 1rem;
+    border-bottom: 2px solid var(--color-primario);
+    border-right: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.tabla-usuarios thead th:last-child {
+    border-right: none;
+    text-align: center;
+}
+
+.tabla-usuarios tbody td {
+    padding: 0.78rem 1rem;
+    border-bottom: 1px solid #eef2f6;
+    border-right: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.tabla-usuarios tbody td:last-child {
+    border-right: none;
+    text-align: center;
+}
+
+.tabla-usuarios tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla-usuarios tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.tabla-usuarios .btn-eliminar-usuario {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.82rem;
+}
+
+@media (max-width: 640px) {
+    .tabla-usuarios thead th,
+    .tabla-usuarios tbody td {
+        padding: 0.65rem 0.75rem;
+        font-size: 0.86rem;
+    }
+}
+
+
 @media (max-width: 640px) {
     .carrusel-diapositiva {
         height: 320px;

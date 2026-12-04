@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Altamirano Barba Joanneth" />
+  <title>Categorías y Documentación | Communy-Books</title>
+
+  <!-- Hoja de estilo externa -->
+  <link rel="stylesheet" href="estilos.css" />
+
+  <style>
+    .bloque-seccion {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .panel-filtros {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      align-items: end;
+    }
+
+    .campo-filtro {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    select[data-filtro],
+    input[data-busqueda] {
+      padding: 0.55rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .grid-libros {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .grid-libros > article {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.2rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .grid-libros > article:hover {
+      transform: translateY(-2px);
+      border-color: #f59e0b;
+    }
+
+    .grid-libros > article h3::first-letter {
+      color: #0f172a;
+      font-size: 1.25rem;
+    }
+
+    .etiqueta-libro {
+      display: inline-block;
+      margin-top: 0.6rem;
+      margin-right: 0.35rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .barra-pestanas {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .boton-pestana {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .boton-pestana.activa {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .grid-resumen-categorias {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .tarjeta-categoria-interactiva {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1rem;
+      background-color: #f8fafc;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .tarjeta-categoria-interactiva:hover {
+      transform: translateY(-2px);
+      border-color: #0f172a;
+      background-color: #ffffff;
+    }
+
+    .tarjeta-categoria-interactiva.seleccionada {
+      border-color: #f59e0b;
+      background-color: #fffbeb;
+    }
+
+    .contador-libros-cat {
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    .panel-documentacion-detalle {
+      display: none;
+      margin-top: 1rem;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1rem;
+    }
+
+    .ficha-doc {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .ficha-doc h4 {
+      margin-top: 0;
+      margin-bottom: 0.35rem;
+      color: #0f172a;
+    }
+
+    .contenedor-footer p {
+      margin: 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body data-pagina="categorias">
+
+  <header id="encabezado-principal">
+    <div class="contenedor-nav">
+      <a href="index.html" class="marca-sitio" data-tipo="marca">
+        <span class="icono-marca" style="color: #f59e0b; font-weight: 800;">&#9733;</span>
+        <span>LibroVecino</span>
+      </a>
+      <button
+        type="button"
+        id="boton-menu-movil"
+        class="boton-secundario"
+        aria-expanded="false"
+        aria-controls="menu-navegacion"
+      >
+        Menú
+      </button>
+
+      <nav id="menu-navegacion" class="menu" aria-label="Navegación principal">
+        <ul class="lista-menu">
+          <li><a href="index.html" class="enlace-nav" data-seccion="inicio">Inicio</a></li>
+          <li><a href="catalogo.html" class="enlace-nav" data-seccion="catalogo">Libros Disponibles</a></li>
+          <li><a href="categorias.html" class="enlace-nav activo" data-seccion="categorias">Categorías y Doc.</a></li>
+          <li><a href="publicar.html" class="enlace-nav" data-seccion="publicar">Publicar / Donar</a></li>
+          <li><a href="intercambios.html" class="enlace-nav" data-seccion="intercambios">Intercambios y Reseñas</a></li>
+        </ul>
+      </nav>
+
+      <div id="estado-usuario-header" class="estado-usuario" style="display: flex; align-items: center; gap: 0.5rem;">
+        <span id="etiqueta-usuario-actual">Invitado</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="contenedor-principal">
+    <section class="bloque-seccion" style="margin-top: 1.5rem;">
+      <h1 style="margin-top: 0; color: #0f172a;">Categorías de Libros y Documentación</h1>
+      <p>
+        Explora los libros mediante <strong>filtros por categoría y área</strong>, revisa la información de
+        <strong>categorías</strong> y consulta la <strong>documentación</strong> de la librería comunitaria.
+      </p>
+    </section>
+
+    <!-- Filtros por categoría y área -->
+    <section class="panel-filtros" aria-label="Filtros por categoría y área">
+      <div class="campo-filtro">
+        <label for="filtro-categoria">Categoría</label>
+        <select id="filtro-categoria" data-filtro="categoria">
+          <option value="todas">Todas las categorías</option>
+          <option value="Venta">Venta</option>
+          <option value="Donación">Donación</option>
+          <option value="Intercambio">Intercambio</option>
+        </select>
+      </div>
+
+      <div class="campo-filtro">
+        <label for="filtro-area">Área</label>
+        <select id="filtro-area" data-filtro="area">
+          <option value="todas">Todas las áreas</option>
+          <option value="Software y Tecnología">Software y Tecnología</option>
+          <option value="Literatura">Literatura</option>
+          <option value="Ciencias">Ciencias</option>
+          <option value="Ciencias Sociales">Ciencias Sociales</option>
+        </select>
+      </div>
+
+      <div class="campo-filtro">
+        <label for="busqueda-texto">Buscar título o autor</label>
+        <input type="text" id="busqueda-texto" data-busqueda="libros" placeholder="Ej. Algoritmos, Novela..." />
+      </div>
+
+      <div>
+        <button type="button" id="btn-reset-filtros" class="boton-secundario">Limpiar filtros</button>
+      </div>
+    </section>
+
+    <!-- Resultados filtrados -->
+    <section id="lista-libros-filtrados" class="grid-libros" aria-live="polite"></section>
+
+    <!-- Categorías y Documentación -->
+    <section class="bloque-seccion">
+      <h2>Categorías y Documentación</h2>
+
+      <div class="barra-pestanas">
+        <button type="button" class="boton-pestana activa" data-vista="categorias">Categorías</button>
+        <button type="button" class="boton-pestana" data-vista="documentacion">Documentación</button>
+      </div>
+
+      <div id="contenido-pestana"></div>
+
+      <!-- Vista de Categorías -->
+      <div id="grid-resumen-categorias" class="grid-resumen-categorias" aria-label="Resumen interactivo por categoría">
+        <div class="tarjeta-categoria-interactiva" data-cat-tarjeta="Venta">
+          <h4>Venta</h4>
+          <p>Libros a precio accesible entre miembros de la comunidad.</p>
+          <span class="contador-libros-cat" id="cont-venta">0 libros</span>
+        </div>
+
+        <div class="tarjeta-categoria-interactiva" data-cat-tarjeta="Donación">
+          <h4>Donación</h4>
+          <p>Ejemplares cedidos de forma gratuita para fomentar la lectura.</p>
+          <span class="contador-libros-cat" id="cont-donacion">0 libros</span>
+        </div>
+
+        <div class="tarjeta-categoria-interactiva" data-cat-tarjeta="Intercambio">
+          <h4>Intercambio</h4>
+          <p>Trueque directo de libros entre lectores de la misma zona.</p>
+          <span class="contador-libros-cat" id="cont-intercambio">0 libros</span>
+        </div>
+      </div>
+
+      <!-- Vista de Documentación -->
+      <div id="panel-documentacion-detalle" class="panel-documentacion-detalle" aria-label="Documentación detallada">
+        <div class="ficha-doc">
+          <h4>1. Filtros por categoría y área</h4>
+          <p>
+            Combina el selector de <strong>Categoría</strong> (Venta, Donación, Intercambio), el selector de
+            <strong>Área</strong> (Software y Tecnología, Literatura, Ciencias, Ciencias Sociales) y el buscador
+            de texto para localizar libros al instante.
+          </p>
+        </div>
+
+        <div class="ficha-doc">
+          <h4>2. Criterios de clasificación de libros</h4>
+          <p>
+            Cada ejemplar indica su modalidad de disponibilidad y su área temática para facilitar que los vecinos
+            encuentren material académico o recreativo de forma ordenada.
+          </p>
+        </div>
+
+        <div class="ficha-doc">
+          <h4>3. Recomendaciones para el intercambio y la donación</h4>
+          <p>
+            Revisa que el libro tenga sus páginas completas, acuerda un punto de encuentro claro y verifica la
+            disponibilidad antes de coordinar la entrega.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pie-pagina">
+    <div class="contenedor-footer">
+      <p>Communy-Books &mdash; Plataforma Comunitaria de Intercambio, Venta y Donación de Libros.</p>
+    </div>
+  </footer>
+
+  <script src="funcionalidades.js"></script>
+  <script src="categorias.js"></script>
+</body>
+</html>

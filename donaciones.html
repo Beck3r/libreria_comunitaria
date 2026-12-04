@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Kevin Lopez Moreno" />
+  <title>Donaciones e Intercambios | Communy-Books</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+  <link rel="stylesheet" href="css/donaciones.css" />
+  <link rel="icon" href="img/libros.png" />
+</head>
+<body data-pagina="donaciones">
+
+  <header id="encabezado-principal">
+    <div class="contenedor-nav">
+      <a href="index.html" class="marca-sitio" data-tipo="marca">
+        <span class="icono-marca" style="color: #f59e0b; font-weight: 800;">&#9733;</span>
+        <span>LibroVecino</span>
+      </a>
+
+      <button type="button" id="boton-menu-movil" class="boton-secundario" aria-expanded="false" aria-controls="menu-navegacion">Menú</button>
+
+      <nav id="menu-navegacion" class="menu" aria-label="Navegación principal">
+        <ul class="lista-menu">
+          <li><a href="index.html" class="enlace-nav" data-seccion="inicio">Inicio</a></li>
+          <li><a href="catalogo.html" class="enlace-nav" data-seccion="catalogo">Libros Disponibles</a></li>
+          <li><a href="publicar.html" class="enlace-nav" data-seccion="publicar">Publicar</a></li>
+          <li><a href="donaciones.html" class="enlace-nav activo" data-seccion="donaciones">Donaciones e Intercambios</a></li>
+          <li><a href="intercambios.html" class="enlace-nav" data-seccion="intercambios">Reseñas</a></li>
+          <li><a href="ventas.html" class="enlace-nav" data-seccion="ventas">Ventas y entregas</a></li>
+        </ul>
+      </nav>
+
+      <div id="estado-usuario-header" class="estado-usuario">
+        <span id="etiqueta-usuario-actual">Invitado</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="contenedor-principal">
+    <section class="seccion-bienvenida">
+      <h1 style="margin-top: 0; color: #0f172a;">Donaciones e Intercambios</h1>
+      <p>Aquí puedes solicitar un libro que alguien done o proponer un intercambio. Revisa primero cómo funciona y luego llena el formulario.</p>
+    </section>
+
+    <div class="grid-donaciones">
+
+      <!-- Secciones desplegables -->
+      <section class="tarjeta-panel" aria-labelledby="titulo-info">
+        <h2 id="titulo-info">Cómo funciona</h2>
+
+        <div class="acordeon" id="acordeon-info">
+          <div class="acordeon-item">
+            <button type="button" class="acordeon-boton" aria-expanded="false" aria-controls="panel-donar" id="boton-donar">
+              <span>¿Cómo donar un libro?</span><span class="acordeon-icono">+</span>
+            </button>
+            <div class="acordeon-panel" id="panel-donar" role="region" aria-labelledby="boton-donar">
+              <ol>
+                <li>Ve a la sección <strong>Publicar / Donar</strong>.</li>
+                <li>Llena los datos del libro y marca que es una donación.</li>
+                <li>Espera a que alguien lo solicite y coordina la entrega.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="acordeon-item">
+            <button type="button" class="acordeon-boton" aria-expanded="false" aria-controls="panel-intercambio" id="boton-intercambio">
+              <span>¿Cómo funciona un intercambio?</span><span class="acordeon-icono">+</span>
+            </button>
+            <div class="acordeon-panel" id="panel-intercambio" role="region" aria-labelledby="boton-intercambio">
+              <p>Eliges el libro que quieres y ofreces uno tuyo a cambio. El otro usuario revisa tu propuesta y decide si acepta o no.</p>
+            </div>
+          </div>
+
+          <div class="acordeon-item">
+            <button type="button" class="acordeon-boton" aria-expanded="false" aria-controls="panel-entrega" id="boton-entrega">
+              <span>Coordinación de la entrega</span><span class="acordeon-icono">+</span>
+            </button>
+            <div class="acordeon-panel" id="panel-entrega" role="region" aria-labelledby="boton-entrega">
+              <p>Pónganse de acuerdo por correo en un lugar público de su sector y en un horario que les convenga a los dos.</p>
+            </div>
+          </div>
+
+          <div class="acordeon-item">
+            <button type="button" class="acordeon-boton" aria-expanded="false" aria-controls="panel-normas" id="boton-normas">
+              <span>Normas de la comunidad</span><span class="acordeon-icono">+</span>
+            </button>
+            <div class="acordeon-panel" id="panel-normas" role="region" aria-labelledby="boton-normas">
+              <ul>
+                <li>Los libros deben estar en buen estado.</li>
+                <li>Se debe tratar con respeto a los demás usuarios.</li>
+                <li>Si ya no puedes cumplir con la entrega, avisa lo antes posible.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formulario de solicitud -->
+      <section class="tarjeta-panel" aria-labelledby="titulo-solicitud">
+        <h2 id="titulo-solicitud">Solicitar un libro</h2>
+
+        <form id="form-solicitud" class="formulario-usuario" novalidate>
+          <div class="grupo-campo">
+            <label for="sol-nombre">Nombre completo</label>
+            <input type="text" id="sol-nombre" name="nombre" placeholder="Ej. Camila Mendoza" />
+            <span class="error-campo" id="error-sol-nombre"></span>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="sol-correo">Correo electrónico</label>
+            <input type="email" id="sol-correo" name="correo" placeholder="camila@correo.com" />
+            <span class="error-campo" id="error-sol-correo"></span>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="sol-libro">Título del libro que solicitas</label>
+            <input type="text" id="sol-libro" name="libro" placeholder="Ej. Cien años de soledad" />
+            <span class="error-campo" id="error-sol-libro"></span>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="sol-tipo">Tipo de solicitud</label>
+            <select id="sol-tipo" name="tipo">
+              <option value="">-- Selecciona una opción --</option>
+              <option value="Donación">Donación</option>
+              <option value="Intercambio">Intercambio</option>
+            </select>
+            <span class="error-campo" id="error-sol-tipo"></span>
+          </div>
+
+          <div class="grupo-campo" id="grupo-ofrecido" style="display: none;">
+            <label for="sol-ofrecido">Libro que ofreces a cambio</label>
+            <input type="text" id="sol-ofrecido" name="ofrecido" placeholder="Ej. El principito" />
+            <span class="error-campo" id="error-sol-ofrecido"></span>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="sol-sector">Sector o barrio</label>
+            <input type="text" id="sol-sector" name="sector" placeholder="Ej. Centro / Urdesa" />
+            <span class="error-campo" id="error-sol-sector"></span>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="sol-mensaje">Mensaje para el usuario</label>
+            <textarea id="sol-mensaje" name="mensaje" rows="3" maxlength="200" placeholder="Cuéntale por qué te interesa el libro"></textarea>
+            <span class="contador" id="contador-mensaje">0 / 200</span>
+            <span class="error-campo" id="error-sol-mensaje"></span>
+          </div>
+
+          <div class="grupo-check">
+            <input type="checkbox" id="sol-normas" name="normas" />
+            <label for="sol-normas">Acepto las normas de la comunidad</label>
+          </div>
+          <span class="error-campo" id="error-sol-normas"></span>
+
+          <p id="mensaje-solicitud" class="mensaje-feedback" role="status" aria-live="polite"></p>
+
+          <div class="fila-botones">
+            <button type="submit" class="boton-principal">Enviar solicitud</button>
+            <button type="button" id="btn-limpiar-solicitud" class="boton-secundario">Limpiar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Lista de solicitudes -->
+    <section class="tarjeta-panel" style="margin-top: 1.75rem;" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Mis solicitudes</h2>
+      <div id="lista-solicitudes" class="lista-solicitudes"></div>
+    </section>
+  </main>
+
+  <footer id="pie-pagina">
+    <div class="contenedor-footer">
+      <p>Communy-Books &mdash; Plataforma Comunitaria de Intercambio, Venta y Donación de Libros.</p>
+    </div>
+  </footer>
+
+  <script src="javascript/funcionalidades.js"></script>
+  <script src="javascript/donaciones-desplegables.js"></script>
+  <script src="javascript/donaciones-validaciones.js"></script>
+  <script src="javascript/donaciones-solicitudes.js"></script>
+</body>
+</html>

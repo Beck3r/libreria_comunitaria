@@ -1,11 +1,314 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LIBRERIA COMUNITARIA</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Becker Julian Del Salto León" />
+  <title>Communy-Books | Librería Comunitaria e Intercambio de Libros</title>
+
+  <link rel="stylesheet" href="./css/estilos.css" />
+  <link rel="icon" href="./img/libros.png" />
+
+
+  <style>
+    .seccion-bienvenida {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .carrusel-contenedor {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      background-color: #1e293b;
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .carrusel-diapositiva {
+      display: none;
+      padding: 2.25rem;
+      min-height: 260px;
+    }
+
+    .carrusel-diapositiva.activa {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .carrusel-controles {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.5rem;
+      background-color: #0f172a;
+    }
+
+    .indicadores-carrusel {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .indicador-punto {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: none;
+      background-color: #64748b;
+      cursor: pointer;
+    }
+
+    .indicador-punto.activo {
+      background-color: #f59e0b;
+    }
+
+    .grid-inicio {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.75rem;
+      margin-top: 2rem;
+    }
+    .contenedor-footer p {
+      margin: 0;
+      text-align: center;
+      padding-left: 275px;
+        
+    }
+
+    @media (max-width: 820px) {
+      .grid-inicio {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
-<body>
-    
+<body data-pagina="inicio">
+
+  <header id="encabezado-principal">
+    <div class="contenedor-nav">
+      <a href="index.html" class="marca-sitio" data-tipo="marca">
+        <span class="icono-marca" style="color: #f59e0b; font-weight: 800;">&#9733;</span>
+        <span>LibroVecino</span>
+      </a>
+
+      <button
+        type="button"
+        id="boton-menu-movil"
+        class="boton-secundario"
+        aria-expanded="false"
+        aria-controls="menu-navegacion"
+      >
+        Menú
+      </button>
+
+      <nav id="menu-navegacion" class="menu" aria-label="Navegación principal">
+        <ul class="lista-menu">
+          <li><a href="index.html" class="enlace-nav activo" data-seccion="inicio">Inicio</a></li>
+          <li><a href="catalogo.html" class="enlace-nav" data-seccion="catalogo">Libros Disponibles</a></li>
+          <li><a href="publicar.html" class="enlace-nav" data-seccion="publicar">Publicar / Donar</a></li>
+          <li><a href="intercambios.html" class="enlace-nav" data-seccion="intercambios">Intercambios y Reseñas</a></li>
+          <li><a href="ventas.html" class="enlace-nav" data-seccion="ventas">Ventas y entregas</a></li>
+        </ul>
+      </nav>
+
+      <div id="estado-usuario-header" class="estado-usuario" style="display: flex; align-items: center; gap: 0.5rem;">
+        <span id="etiqueta-usuario-actual">Invitado</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main id="contenido-principal" class="contenedor-principal">
+    <section class="seccion-bienvenida" aria-labelledby="titulo-bienvenida">
+      <h1 id="titulo-bienvenida" style="margin-top: 0; color: #0f172a;">
+        Librería Comunitaria e Intercambio de Libros Usados
+      </h1>
+      <p class="texto-intro">
+        Conecta con lectores de tu comunidad para <strong>vender, donar o intercambiar</strong> libros usados,
+        coordinar entregas y compartir reseñas.
+      </p>
+
+      <!-- Carrusel de imágenes / destacados -->
+      <div
+        id="carrusel-principal"
+        class="carrusel-contenedor"
+        role="region"
+        aria-label="Destacados de la comunidad"
+      >
+        <article class="carrusel-diapositiva activa" data-slide="0">
+          <img
+            src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=80"
+            alt="Estanterías llenas de libros en una biblioteca comunitaria"
+            class="carrusel-imagen"
+          />
+          <div class="carrusel-overlay">
+            <span class="etiqueta-destacado">Donaciones y Lectura Solidaria</span>
+            <h2 class="carrusel-titulo">Dona los libros que ya leíste y dales una segunda vida</h2>
+            <p class="carrusel-descripcion">
+              Publica ejemplares de literatura, ciencia, historia o textos académicos para que otros vecinos puedan acceder a ellos.
+            </p>
+          </div>
+        </article>
+
+        <article class="carrusel-diapositiva" data-slide="1">
+          <img
+            src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1400&q=80"
+            alt="Libros apilados listos para intercambio y lectura"
+            class="carrusel-imagen"
+          />
+          <div class="carrusel-overlay">
+            <span class="etiqueta-destacado">Intercambio y Venta Local</span>
+            <h2 class="carrusel-titulo">Acuerda puntos de encuentro y entregas en tu sector</h2>
+            <p class="carrusel-descripcion">
+              Coordina ventas a bajo costo o intercambios directos con miembros verificados de la comunidad.
+            </p>
+          </div>
+        </article>
+
+        <article class="carrusel-diapositiva" data-slide="2">
+          <img
+            src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1400&q=80"
+            alt="Pasillo de libros antiguos y recomendaciones de lectura"
+            class="carrusel-imagen"
+          />
+          <div class="carrusel-overlay">
+            <span class="etiqueta-destacado">Recomendaciones y Reseñas</span>
+            <h2 class="carrusel-titulo">Descubre qué opinan otros lectores antes de elegir</h2>
+            <p class="carrusel-descripcion">
+              Consulta valoraciones, deja reseñas y arma tu próxima lista de lectura con recomendaciones reales.
+            </p>
+          </div>
+        </article>
+
+        <div class="carrusel-controles">
+          <div class="carrusel-botones">
+            <button type="button" id="btn-slide-anterior" class="boton-control" data-accion="anterior">
+              &larr; Anterior
+            </button>
+            <button type="button" id="btn-slide-siguiente" class="boton-control" data-accion="siguiente">
+              Siguiente &rarr;
+            </button>
+          </div>
+
+          <div id="indicadores-carrusel" class="indicadores-carrusel" aria-label="Seleccionar diapositiva">
+            <button type="button" class="indicador-punto activo" data-indice="0" aria-label="Diapositiva 1"></button>
+            <button type="button" class="indicador-punto" data-indice="1" aria-label="Diapositiva 2"></button>
+            <button type="button" class="indicador-punto" data-indice="2" aria-label="Diapositiva 3"></button>
+          </div>
+        </div>
+      </div>
+
+    <div class="grid-inicio">
+      <!-- Resumen rápido de la plataforma -->
+      <section class="tarjeta-panel" aria-labelledby="titulo-como-funciona">
+        <h2 id="titulo-como-funciona">¿Cómo funciona la comunidad?</h2>
+        <ul class="lista-pasos">
+          <li><strong>Registra o selecciona tu perfil:</strong> identifica tu nombre, barrio y preferencia de participación.</li>
+          <li><strong>Explora o publica libros:</strong> filtra por categoría o registra libros en venta o donación.</li>
+          <li><strong>Coordina y reseña:</strong> acuerda la entrega y comparte tu opinión sobre cada lectura.</li>
+        </ul>
+
+        <div class="acciones-rapidas">
+          <a href="catalogo.html" class="boton-principal">Explorar catálogo</a>
+          <a href="publicar.html" class="boton-secundario">Publicar un libro</a>
+        </div>
+      </section>
+
+      <!-- Gestión de usuarios -->
+      <section id="panel-gestion-usuarios" class="tarjeta-panel" aria-labelledby="titulo-gestion-usuarios">
+        <h2 id="titulo-gestion-usuarios">Gestión de Usuarios</h2>
+
+        <!-- Tarjeta de sesión activa -->
+        <div id="tarjeta-perfil-activo" class="caja-perfil" data-estado="activo">
+          <p class="subtitulo-bloque">Perfil activo en sesión</p>
+          <p id="perfil-nombre" class="dato-perfil"></p>
+          <p id="perfil-correo" class="dato-perfil"></p>
+          <p id="perfil-zona" class="dato-perfil"></p>
+          <p id="perfil-rol" class="dato-perfil"></p>
+
+          <div class="fila-botones">
+            <button type="button" id="btn-cambiar-rol" class="boton-secundario">Cambiar preferencia</button>
+            <button type="button" id="btn-cerrar-sesion" class="boton-peligro">Cerrar sesión</button>
+          </div>
+        </div>
+
+        <!-- Formulario para iniciar sesión con usuario registrado o crear uno nuevo -->
+        <form id="form-gestion-usuario" class="formulario-usuario" novalidate>
+          <h3 id="titulo-form-usuario">Iniciar sesión o registrar miembro</h3>
+
+          <div class="grupo-campo">
+            <label for="select-usuario-existente">Usuarios registrados</label>
+            <select id="select-usuario-existente" name="usuarioExistente">
+              <option value="">-- Seleccionar usuario existente --</option>
+            </select>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="input-nombre-usuario">Nombre completo</label>
+            <input
+              type="text"
+              id="input-nombre-usuario"
+              name="nombreUsuario"
+              placeholder="Ej. Camila Mendoza"
+            />
+          </div>
+
+          <div class="grupo-campo">
+            <label for="input-correo-usuario">Correo electrónico</label>
+            <input
+              type="email"
+              id="input-correo-usuario"
+              name="correoUsuario"
+              placeholder="camila@correo.com"
+            />
+          </div>
+
+          <div class="grupo-campo">
+            <label for="input-zona-usuario">Sector o barrio</label>
+            <input
+              type="text"
+              id="input-zona-usuario"
+              name="zonaUsuario"
+              placeholder="Ej. Centro / Urdesa"
+            />
+          </div>
+
+          <div class="grupo-campo">
+            <label for="select-preferencia-usuario">Modalidad principal</label>
+            <select id="select-preferencia-usuario" name="preferenciaUsuario">
+              <option value="Intercambio y Donación">Intercambio y Donación</option>
+              <option value="Donación de Libros">Donación de Libros</option>
+              <option value="Venta Económica">Venta Económica</option>
+            </select>
+          </div>
+
+          <p id="mensaje-usuario" class="mensaje-feedback" role="status" aria-live="polite"></p>
+
+          <div class="fila-botones">
+            <button type="submit" id="btn-guardar-usuario" class="boton-principal">
+              Guardar y activar perfil
+            </button>
+            <button type="button" id="btn-limpiar-form-usuario" class="boton-secundario">
+              Limpiar
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer id="pie-pagina">
+    <div class="contenedor-footer">
+      <p>Communy-Books &mdash; Plataforma Comunitaria de Intercambio, Venta y Donación de Libros.</p>
+    </div>
+  </footer>
+
+  <script src="funcionalidades.js"></script>
 </body>
 </html>

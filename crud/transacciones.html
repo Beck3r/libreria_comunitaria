@@ -2,213 +2,137 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Ricardo Anibal Rivas Maldonado">
-    <title>Libreria</title>
-    <link rel="stylesheet" href="../css/estilos.css">  
+    <title>Transacciones | LibroVecino</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/ventas.css">
+    <link rel="icon" href="../img/libros.png">
     <style>
-        section, .trans-formulario {
-            margin-block: 1.5px; 
-            padding: 16px; 
-            border: 1px solid #ccc; 
-            border-radius: 22px;
+        .trans-nota { 
+            font-size: 0.85rem; 
+            font-style: italic; 
         }
-
-        .trans-obligatorio {
-            color: #b42318;
-            font-weight: bold;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-        }
-
-        button {
-            margin-top: 10px;
-            padding: 6px 10px;
-            cursor: pointer;
-        }
-
-        .form-container {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            display: none;
-        }
-
-        h2 {
-            text-align: center;
-        }
-
-        th {
-            background: #007bff;
-            color: white;
-        }
-
-        th,
-        td {
-            border: 1px solid #ccc;
-            padding: 6px;
-            text-align: center;
-        }
-        .trans-formulario {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-
     </style>
 
-    <script src="../javascript/main.js" defer></script>
-    <script src="../javascript/crud/transacciones.js" defer></script>
-
+    <script src="../funcionalidades.js" defer></script>
+    <script src="../javascript/ventas.js" defer></script>
 </head>
 
-<body class="pagina-transacciones">
-    <header>
-        <div class="contenedor">
-            <a href="index.html" class="logo"></a>
-            <h1 style="text-align: center;">Ventas y Entregas</h1>
-            <p style="text-align: center;">Tu espacio de lectura comunitaria</p>
-        </div>
+<body class="pagina-transacciones" data-pagina="ventas">
+  <header id="encabezado-principal">
+    <div class="contenedor-nav">
+      <a href="../index.html" class="marca-sitio" data-tipo="marca">
+        <span class="icono-marca" style="color: #f59e0b; font-weight: 800;">&#9733;</span>
+        <span>LibroVecino</span>
+      </a>
 
-        <nav class="menu">
-            <a href="index.html">Inicio</a>
-            <a href="catalogo.html">Catálogo</a>
-            <a href="categorias.html">Categorías</a>
-            <a href="donaciones.html">Donaciones</a>
-            <a href="transacciones.html" class="activo" aria-current="page">Ventas y entregas</a>
-            <a href="resenas.html">Reseñas</a>
-        </nav>
-    </header>
+      <button
+        type="button"
+        id="boton-menu-movil"
+        class="boton-secundario"
+        aria-expanded="false"
+        aria-controls="menu-navegacion"
+      >Menú</button>
 
-    <main>
-        <p style="text-align: center;">
-            Encuentra libros usados a precios accesibles,
-            conecta con otros lectores y elige la modalidad
-            de entrega que mejor se adapte a tus necesidades.
-        </p>
+      <nav id="menu-navegacion" class="menu" aria-label="Navegación principal">
+        <ul class="lista-menu">
+          <li><a href="../index.html" class="enlace-nav" data-seccion="inicio">Inicio</a></li>
+          <li><a href="../catalogo.html" class="enlace-nav" data-seccion="catalogo">Libros Disponibles</a></li>
+          <li><a href="../publicar.html" class="enlace-nav" data-seccion="publicar">Publicar</a></li>
+          <li><a href="../donaciones.html" class="enlace-nav" data-seccion="donaciones">Donaciones e Intercambios</a></li>
+          <li><a href="../intercambios.html" class="enlace-nav" data-seccion="intercambios">Reseñas</a></li>
+          <li><a href="../ventas.html" class="enlace-nav activo" aria-current="page">Ventas y entregas</a></li>
+        </ul>
+      </nav>
 
-        <section class="trans-encabezado">
-            <div>
-                <h1>Gestión de transacciones</h1>
-                <p>Registra, consulta y administra las ventas y entregas de nuestra librería comunitaria.</p>
+      <div id="estado-usuario-header" class="estado-usuario" style="display: flex; align-items: center; gap: 0.5rem;">
+        <span id="etiqueta-usuario-actual">Invitado</span>
+      </div>
+    </div>
+  </header>
 
+    <main class="contenedor-principal">
+        <section class="seccion-bienvenida">
+            <h1 id="titulo-bienvenida" style="margin-top: 0; color: #0f172a;">Gestión de transacciones</h1>
+            <p>Registra, consulta y administra las ventas y entregas de nuestra librería comunitaria.</p>
+            <a href="../ventas.html" class="boton-secundario">Volver a ventas</a>
+        </section>
+        <section class="tarjeta-panel trans-lista">
+            <div class="fila-botones trans-herramientas">
+                <input type="search" id="buscar" placeholder="Buscar por libro o cliente..." aria-label="Buscar transacción">
+                <button type="button" id="btnNuevo" class="boton-principal">Nueva transacción</button>
             </div>
-            <a href="../ventas.html" class="trans-boton-secundario">Volver a ventas</a>
-        </section>
-
-        <h2>Registrar nueva transacción</h2>
-        <input type="text" id="buscar" placeholder="Buscar por libro o cliente...">
-        <button id="btnNuevo">Nueva Transacción</button>
-
-        <div id="formulario" class="trans-formulario">
-        <input type="hidden" id="id">
-                <div id="campos-obligatorios">
-                    <label for="transaccion-tipo">Tipo de transacción:</label>
-                    <select id="transaccion-tipo" name="tipo">
-                        <option value="">Seleccione un tipo</option>
-                        <option value="venta">Venta</option>
-                        <option value="entrega">Entrega</option>
-                    </select>
-                </div>
-                <div id="campos-obligatorios">
-                    <label for="transaccion-libro">Libro:</label>
-                    <input type="text" id="transaccion-libro" name="libro">
-                </div>
-                <div id="campos-obligatorios">
-                    <label for="transaccion-cliente">Cliente:</label>
-                    <input type="text" id="transaccion-cliente" name="cliente">
-                </div>
-
-                <div id="campos-obligatorios">
-                    <label for="transaccion-fecha">Fecha:</label>
-                    <input type="date" id="transaccion-fecha" name="fecha">
-                </div>
-
-                <div id="campos-obligatorios">
-                    <label for="transaccion-precio">Precio:</label>
-                    <input type="number" id="transaccion-precio" name="precio" step="0.01">
-                </div>
-
-                <div id="campos-obligatorios">
-                    <label for="transaccion-metodo-pago">Método de Pago:</label>
-                    <label><input type="radio" name="metodo" value="Efectivo" id="activo">Efectivo</label>
-                    <label><input type="radio" name="metodo" value="Tarjeta" id="inactivo">Tarjeta</label>
-                </div>
-                <small id="errorEstado" class="error"></small>
-
-                <div id="campos-obligatorios">  
-                    <label for="transaccion-entrega">Modalidad de entrega:</label>
-                    <select id="entrega" name="tipo">
-                    <option value="">Seleccione un tipo</option>
-                    <option value="venta">Punto de encuentro</option>
-                    <option value="entrega">Entrega a domicilio</option>
-                    <option value="entrega">Envío interprovincial</option>
-                </select>
-                </div>
-
-                <div id="campos-obligatorios">
-                    <label for="estado">Estado:</label>
-                    <select id="transaccion-estado" name="estado">
-                        <option value="">Seleccione un estado</option>
-                        <option value="pendiente">Pendiente</option>
-                        <option value="completada">Completada</option>
-                        <option value="cancelada">Cancelada</option>
-                    </select>
-                </div>
-                <div id="campos-obligatorios">
-                    <label for="confirmacion">Confirmación de datos:</label>
-                    <div>
-                        <label><input type="checkbox" id="transaccion-confirmar" name="extras[]" value="confirmado"> Confirmado</label>
-                        <label><input type="checkbox" id="transaccion-noconfirmar" name="extras[]" value="noconfirmado"> No confirmado</label>
+            <form id="formulario" novalidate style="display: none;">
+                <h2 id="titulo-formulario">Registrar transacción</h2>
+                <input type="hidden" id="id">
+                <div class="trans-formulario">
+                    <div class="grupo-campo">
+                        <label for="transaccion-tipo">Tipo de transacción</label>
+                        <select id="transaccion-tipo"><option value="">Seleccione</option><option value="Venta">Venta</option><option value="Entrega">Entrega</option></select>
+                        <small id="error-tipo" class="error"></small>
                     </div>
-                <small id="errorExtras" class="error"></small>
+                    <div class="grupo-campo">
+                        <label for="transaccion-libro">Libro</label>
+                        <input type="text" id="transaccion-libro">
+                        <small id="error-libro" class="error"></small>
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="transaccion-cliente">Cliente</label>
+                        <input type="text" id="transaccion-cliente">
+                        <small id="error-cliente" class="error"></small>
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="transaccion-fecha">Fecha</label>
+                        <input type="date" id="transaccion-fecha">
+                        <small id="error-fecha" class="error"></small>
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="transaccion-precio">Precio ($)</label>
+                        <input type="number" id="transaccion-precio" step="0.01">
+                        <small id="error-precio" class="error"></small>
+                    </div>
+                    <div class="grupo-campo">
+                        <span>Método de pago</span>
+                        <label><input type="radio" name="metodo" value="Efectivo"> Efectivo</label> <label><input type="radio" name="metodo" value="Transferencia"> Transferencia</label> <label><input type="radio" name="metodo" value="Tarjeta"> Tarjeta</label>
+                        <small id="error-metodo" class="error"></small>
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="transaccion-entrega">Modalidad de entrega</label>
+                        <select id="transaccion-entrega"><option value="">Seleccione</option><option value="encuentro">Punto de encuentro</option><option value="domicilio">Entrega a domicilio</option><option value="interprovincial">Envío interprovincial</option></select>
+                        <small id="error-entrega" class="error"></small>
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="transaccion-estado">Estado</label>
+                        <select id="transaccion-estado"><option value="">Seleccione</option><option value="Pendiente">Pendiente</option><option value="Completada">Completada</option><option value="Cancelada">Cancelada</option></select>
+                        <small id="error-estado" class="error"></small>
+                    </div>
+                    <div class="grupo-campo">
+                        <span>Confirmación de datos</span>
+                        <label><input type="checkbox" id="transaccion-confirmacion"> Confirmo que los datos son correctos.</label>
+                        <small id="error-confirmacion" class="error"></small>
+                    </div>
                 </div>
-
-                <div id="botones-formulario">
-                    <button type="submit" id="btnGuardar">Guardar</button>
-                    <button type="button" id="btnCancelar">Cancelar</button>
+                <p><strong>Total estimado: <span id="trans-total">$0.00</span></strong></p>
+                <div class="fila-botones">
+                    <button type="submit" id="btnGuardar" class="boton-principal">Guardar</button>
+                    <button type="button" id="btnCancelar" class="boton-secundario">Cancelar</button>
                 </div>
-        </div>
-
-        <section>
+            </form>
             <h2>Transacciones registradas</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Tipo</th>
-                        <th>Libro</th>
-                        <th>Cliente</th>
-                        <th>Fecha</th>
-                        <th>Precio</th>
-                        <th>Método de Pago</th>
-                        <th>Modalidad de entrega</th>
-                        <th>Estado</th>
-                        <th>Confirmación</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody id="cuerpoTabla">
-
-                </tbody>
-            </table>
+            <div class="trans-tabla">
+                <table>
+                    <thead><tr><th>ID</th><th>Tipo</th><th>Libro</th><th>Cliente</th><th>Fecha</th><th>Precio</th><th>Pago</th><th>Entrega</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <tbody id="cuerpoTabla"></tbody>
+                </table>
+            </div>
+            <p class="trans-nota">Los pagos y entregas son simulados.</p>
         </section>
-        <p class="trans-nota">Nota: Asegurese de ingresar información precisa para mantener un registro confiable de las transacciones.</p>
-    
     </main>
-
-
-    <footer>
-        <p>Proyecto Libreria Comunitaria</p>
-        <p>Universidad de Guayaquil</p>
-        <a href="https://api.whatsapp.com/send?phone=0959113373">Whatsapp</a>
-    </footer>
-
+  <footer id="pie-pagina">
+    <div class="contenedor-footer">
+      <p>Communy-Books &mdash; Plataforma Comunitaria de Intercambio, Venta y Donación de Libros.</p>
+    </div>
+  </footer>
 </body>
 </html>

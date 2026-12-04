@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Ricardo León Santana">
+  <title>Catálogo --- Librería Comunitaria</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/catalogo.css">
+  <style>
+    .seccion-catalogo {
+      padding: 2rem 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .mensajes-error {
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header id="encabezado-principal">
+    <div class="contenedor-nav">
+      <a href="../index.html" class="marca-sitio" data-tipo="marca">
+        <span class="icono-marca" style="color: #f59e0b; font-weight: 800;">&#9733;</span>
+        <span>LibroVecino</span>
+      </a>
+
+      <button
+        type="button"
+        id="boton-menu-movil"
+        class="boton-secundario"
+        aria-expanded="false"
+        aria-controls="menu-navegacion"
+      >Menú</button>
+
+      <nav id="menu-navegacion" class="menu" aria-label="Navegación principal">
+        <ul class="lista-menu">
+          <li><a href="index.html" class="enlace-nav" data-seccion="inicio">Inicio</a></li>
+          <li><a href="catalogo.html" class="enlace-nav activo" aria-current="page">Libros Disponibles</a></li>
+          <li><a href="publicar.html" class="enlace-nav" data-seccion="publicar">Publicar</a></li>
+          <li><a href="donaciones.html" class="enlace-nav" data-seccion="donaciones">Donaciones e Intercambios</a></li>
+          <li><a href="intercambios.html" class="enlace-nav" data-seccion="intercambios">Reseñas</a></li>
+          <li><a href="ventas.html" class="enlace-nav" aria-current="page">Ventas y entregas</a></li>
+        </ul>
+      </nav>
+
+      <div id="estado-usuario-header" class="estado-usuario" style="display: flex; align-items: center; gap: 0.5rem;">
+        <span id="etiqueta-usuario-actual">Invitado</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="sec-filtros" class="seccion-catalogo">
+      <h1>Catálogo de libros disponibles</h1>
+      <p>Explora libros para venta, intercambio o donación y filtra según lo que buscas.</p>
+
+      <div class="barra-filtros">
+        <label for="input-buscar">Buscar por título o autor: </label>
+        <input type="text" id="input-buscar" placeholder="Ej. Cien años de soledad o García">
+
+        <label for="filtro-modalidad">Modalidad: </label>
+        <select id="filtro-modalidad">
+          <option value="todos">Todas</option>
+          <option value="venta">Venta</option>
+          <option value="intercambio">Intercambio</option>
+          <option value="donacion">Donación</option>
+        </select>
+        
+        <label for="filtro-categoria">Categoría: </label>
+          <select id="filtro-categoria">
+           <option value="todas">Todas las categorías</option>
+           <option value="literatura">Literatura</option>
+            <option value="ciencia-ficcion">Ciencia ficción</option>
+            <option value="historia">Historia</option>
+           <option value="educacion">Educación</option>
+           <option value="tecnologia">Tecnología</option>
+           <option value="desarrollo-personal">Desarrollo personal</option>
+            <option value="otros">Otros</option>
+          </select>
+
+        <button type="button" id="btn-limpiar-filtros" class="btn-secundario">Limpiar filtros</button>
+        <button type="button" id="btn-toggle-vista" class="btn-secundario">Alternar detalles</button>
+      </div>
+
+      <div id="contenedor-catalogo" class="grid-catalogo" data-vista="normal">
+        <!-- Las tarjetas filtradas se renderizan aquí con JavaScript -->
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- PARTE 2: CRUD con JavaScript (validaciones 100% en JS) -->
+    <section id="sec-crud" class="seccion-catalogo">
+      <h2>Gestión de elementos del catálogo</h2>
+      <p>Agrega, edita o elimina libros del catálogo (guardado en el navegador).</p>
+
+      <form id="form-libro" class="formulario-libro" novalidate>
+        <input type="hidden" id="libro-id">
+
+        <div class="campo-grupo">
+          <label for="titulo-libro">Título del libro</label>
+          <input type="text" id="titulo-libro" name="titulo" placeholder="Ej. El principito">
+        </div>
+
+        <div class="campo-grupo">
+          <label for="autor-libro">Autor</label>
+          <input type="text" id="autor-libro" name="autor" placeholder="Ej. Antoine de Saint-Exupéry">
+        </div>
+        
+        <div class="campo-grupo">
+          <label for="categoria-libro">Categoría</label>
+            <select id="categoria-libro" name="categoria">
+              <option value="">Selecciona una categoría</option>
+              <option value="literatura">Literatura</option>
+              <option value="ciencia-ficcion">Ciencia ficción</option>
+              <option value="historia">Historia</option>
+              <option value="educacion">Educación</option>
+              <option value="tecnologia">Tecnología</option>
+              <option value="desarrollo-personal">Desarrollo personal</option>
+              <option value="otros">Otros</option>
+            </select>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="propietario-libro">Nombre del propietario</label>
+          <input type="text" id="propietario-libro" name="propietario" placeholder="Ej. Ricardo León">
+        </div>
+
+        <div class="campo-grupo">
+           <label for="correo-propietario">Correo electrónico</label>
+            <input type="text" id="correo-propietario" name="correo" placeholder="Ej. usuario@gmail.com">
+        </div>
+
+        <div class="campo-grupo">
+          <span class="etiqueta-grupo">Modalidad</span>
+          <label><input type="radio" name="modalidad" value="venta"> Venta</label>
+          <label><input type="radio" name="modalidad" value="intercambio"> Intercambio</label>
+          <label><input type="radio" name="modalidad" value="donacion"> Donación</label>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="estado-libro">Estado del ejemplar</label>
+          <select id="estado-libro" name="estado">
+            <option value="">Selecciona una opción</option>
+            <option value="como-nuevo">Como nuevo</option>
+            <option value="bueno">Buen estado</option>
+            <option value="usado">Usado con detalles</option>
+          </select>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="fecha-ingreso">Fecha de registro</label>
+          <input type="date" id="fecha-ingreso" name="fecha">
+        </div>
+
+        <div class="campo-grupo">
+          <label for="precio-libro">Precio (USD — 0 si es donación o intercambio)</label>
+          <input type="number" id="precio-libro" name="precio" step="0.01" placeholder="0.00">
+        </div>
+
+        <div class="campo-grupo">
+          <label>
+            <input type="checkbox" id="disponible-libro" name="disponible">
+            Disponible actualmente en el catálogo
+          </label>
+        </div>
+
+        <div class="acciones-formulario">
+          <button type="submit" id="btn-guardar-libro" class="btn-principal">Guardar libro</button>
+          <button type="button" id="btn-cancelar-edicion" class="btn-secundario">Cancelar</button>
+        </div>
+
+        <div id="errores-formulario" class="mensajes-error" aria-live="polite"></div>
+      </form>
+
+      <div class="tabla-contenedor">
+        <table id="tabla-libros" class="tabla-catalogo">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Autor</th>
+              <th>Categoría</th>
+              <th>Propietario</th>
+              <th>Correo</th>
+              <th>Modalidad</th>
+              <th>Estado</th>
+              <th>Fecha</th>
+              <th>Precio</th>
+              <th>Disponible</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-tabla-libros">
+            <!-- Filas generadas dinámicamente con JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pie-pagina">
+    <div class="contenedor-footer">
+      <p>Communy-Books &mdash; Plataforma Comunitaria de Intercambio, Venta y Donación de Libros.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts en JavaScript vainilla -->
+  <script src="javascript/catalogo-filtro.js"></script>
+  <script src="javascript/catalogo-crud.js"></script>
+</body>
+</html>

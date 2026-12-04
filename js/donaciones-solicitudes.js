@@ -1,31 +1,12 @@
+// Solicitudes de libros formulario, guardado y lista
+// Necesita cargar antes donaciones-validaciones.js
 (() => {
   const CLAVE_SOLICITUDES = "librovecino_solicitudes_v1";
   const CLAVE_SESION = "librovecino_usuario_activo_v1";
 
-  // --- Acordeón (solo uno abierto a la vez) ---
-  const botonesAcordeon = Array.from(document.querySelectorAll(".acordeon-boton"));
-
-  botonesAcordeon.forEach((boton) => {
-    boton.addEventListener("click", () => {
-      const panel = document.getElementById(boton.getAttribute("aria-controls"));
-      const estabaAbierto = boton.getAttribute("aria-expanded") === "true";
-
-      botonesAcordeon.forEach((b) => {
-        b.setAttribute("aria-expanded", "false");
-        b.querySelector(".acordeon-icono").textContent = "+";
-        document.getElementById(b.getAttribute("aria-controls")).classList.remove("abierto");
-      });
-
-      if (!estabaAbierto) {
-        boton.setAttribute("aria-expanded", "true");
-        boton.querySelector(".acordeon-icono").textContent = "−";
-        panel.classList.add("abierto");
-      }
-    });
-  });
-
-  // --- Elementos del formulario ---
   const form = document.getElementById("form-solicitud");
+  if (!form) return;
+
   const campos = {
     nombre: document.getElementById("sol-nombre"),
     correo: document.getElementById("sol-correo"),
@@ -42,7 +23,7 @@
   const btnLimpiar = document.getElementById("btn-limpiar-solicitud");
   const listaSolicitudes = document.getElementById("lista-solicitudes");
 
-  // --- Utilidades ---
+  // --- Mostrar errores ---
   function mostrarError(nombre, texto) {
     const span = document.getElementById(`error-sol-${nombre}`);
     if (span) span.textContent = texto;
@@ -51,72 +32,26 @@
     }
   }
 
+  function limpiarErrores() {
+    Object.keys(campos).forEach((n) => mostrarError(n, ""));
+  }
+
   function mostrarMensaje(texto, tipo) {
     mensajeForm.textContent = texto;
     mensajeForm.className = `mensaje-feedback ${tipo}`;
   }
 
-  function limpiarErrores() {
-    Object.keys(campos).forEach((n) => mostrarError(n, ""));
-  }
-
-  // --- Validaciones ---
-  function validar() {
-    limpiarErrores();
-    let valido = true;
-
-    const nombre = campos.nombre.value.trim();
-    const correo = campos.correo.value.trim();
-    const libro = campos.libro.value.trim();
-    const tipo = campos.tipo.value;
-    const ofrecido = campos.ofrecido.value.trim();
-    const sector = campos.sector.value.trim();
-    const mensaje = campos.mensaje.value.trim();
-
-    if (nombre.length < 3) {
-      mostrarError("nombre", "Ingresa tu nombre (mínimo 3 caracteres).");
-      valido = false;
-    } else if (!/^[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s]+$/.test(nombre)) {
-      mostrarError("nombre", "El nombre solo puede tener letras.");
-      valido = false;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
-      mostrarError("correo", "Ingresa un correo válido.");
-      valido = false;
-    }
-
-    if (libro.length < 2) {
-      mostrarError("libro", "Escribe el título del libro.");
-      valido = false;
-    }
-
-    if (tipo === "") {
-      mostrarError("tipo", "Selecciona el tipo de solicitud.");
-      valido = false;
-    }
-
-    if (tipo === "Intercambio" && ofrecido.length < 2) {
-      mostrarError("ofrecido", "Indica qué libro ofreces a cambio.");
-      valido = false;
-    }
-
-    if (sector.length < 2) {
-      mostrarError("sector", "Indica tu sector o barrio.");
-      valido = false;
-    }
-
-    if (mensaje.length < 10) {
-      mostrarError("mensaje", "El mensaje debe tener al menos 10 caracteres.");
-      valido = false;
-    }
-
-    if (!campos.normas.checked) {
-      mostrarError("normas", "Debes aceptar las normas para continuar.");
-      valido = false;
-    }
-
-    return valido;
+  function leerValores() {
+    return {
+      nombre: campos.nombre.value,
+      correo: campos.correo.value,
+      libro: campos.libro.value,
+      tipo: campos.tipo.value,
+      ofrecido: campos.ofrecido.value,
+      sector: campos.sector.value,
+      mensaje: campos.mensaje.value,
+      normas: campos.normas.checked
+    };
   }
 
   // --- Almacenamiento ---
@@ -134,7 +69,7 @@
     localStorage.setItem(CLAVE_SOLICITUDES, JSON.stringify(lista));
   }
 
-  // --- Mostrar solicitudes ---
+  // --- Lista de solicitudes ---
   function renderizarSolicitudes() {
     const solicitudes = obtenerSolicitudes();
     listaSolicitudes.innerHTML = "";
@@ -202,6 +137,12 @@
     renderizarSolicitudes();
   }
 
+  function reiniciarFormulario() {
+    form.reset();
+    grupoOfrecido.style.display = "none";
+    contador.textContent = "0 / 200";
+  }
+
   // --- Eventos ---
   campos.tipo.addEventListener("change", () => {
     const esIntercambio = campos.tipo.value === "Intercambio";
@@ -218,8 +159,13 @@
 
   form.addEventListener("submit", (evento) => {
     evento.preventDefault();
+    limpiarErrores();
 
-    if (!validar()) {
+    const errores = window.DonacionesValidaciones.validar(leerValores());
+    const nombresConError = Object.keys(errores);
+
+    if (nombresConError.length > 0) {
+      nombresConError.forEach((n) => mostrarError(n, errores[n]));
       mostrarMensaje("Revisa los campos marcados en rojo.", "error");
       return;
     }
@@ -240,17 +186,13 @@
     lista.push(solicitud);
     guardarSolicitudes(lista);
 
-    form.reset();
-    grupoOfrecido.style.display = "none";
-    contador.textContent = "0 / 200";
+    reiniciarFormulario();
     renderizarSolicitudes();
     mostrarMensaje("Solicitud enviada correctamente.", "exito");
   });
 
   btnLimpiar.addEventListener("click", () => {
-    form.reset();
-    grupoOfrecido.style.display = "none";
-    contador.textContent = "0 / 200";
+    reiniciarFormulario();
     limpiarErrores();
     mensajeForm.textContent = "";
     mensajeForm.className = "mensaje-feedback";

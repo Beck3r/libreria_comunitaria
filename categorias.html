@@ -2,14 +2,15 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="author" content="Altamirano Barba Joanneth" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Altamirano Barba Joanneth">
   <title>Categorías y Documentación | LibroVecino</title>
 
   <!-- Hoja de estilo externa -->
-  <link rel="stylesheet" href="./css/estilos.css" />
-  <link rel="icon" href="img/categorias.png" />
+  <link rel="stylesheet" href="./css/estilos.css">
+  <link rel="icon" href="img/categorias.png">
 
+  <!-- Hoja de estilo interna -->
   <style>
     .bloque-seccion {
       background-color: #ffffff;
@@ -43,6 +44,8 @@
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-size: 0.95rem;
+      background-color: #ffffff;
+      color: #0f172a;
     }
 
     .grid-libros {
@@ -60,19 +63,19 @@
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .grid-libros > article:hover {
+    .grid-libros>article:hover {
       transform: translateY(-2px);
       border-color: #f59e0b;
     }
 
-    .grid-libros > article h3::first-letter {
+    .grid-libros>article h3::first-letter {
       color: #0f172a;
       font-size: 1.25rem;
     }
 
     .etiqueta-libro {
       display: inline-block;
-      margin-top: 0.6rem;
+      margin-top: 0.5rem;
       margin-right: 0.35rem;
       padding: 0.2rem 0.65rem;
       border-radius: 999px;
@@ -181,13 +184,27 @@
       margin-bottom: 0.85rem;
     }
 
+    .formulario-crud-categoria .campo-crud-inline {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .formulario-crud-categoria .grupo-radio {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
     .formulario-crud-categoria label {
       font-weight: 600;
       font-size: 0.9rem;
       color: #0f172a;
     }
 
-    .formulario-crud-categoria input,
+    .formulario-crud-categoria input[type="text"],
+    .formulario-crud-categoria input[type="number"],
     .formulario-crud-categoria select,
     .formulario-crud-categoria textarea {
       padding: 0.55rem 0.75rem;
@@ -204,6 +221,15 @@
     .formulario-crud-categoria textarea:focus {
       outline: 2px solid #0f766e;
       outline-offset: 1px;
+    }
+
+    .mensaje-feedback.exito {
+      color: #0f766e;
+      font-weight: 600;
+    }
+    .mensaje-feedback.error {
+      color: #b91c1c;
+      font-weight: 600;
     }
 
     .contenedor-tabla-crud {
@@ -289,16 +315,11 @@
   <header id="encabezado-principal">
     <div class="contenedor-nav">
       <a href="index.html" class="marca-sitio" data-tipo="marca">
-        <span class="icono-marca" style="color: #f59e0b; font-weight: 800;">&#9733;</span>
+        <span class="icono-marca" style="color: #f59e0b; font-weight: 800;">★</span>
         <span>LibroVecino</span>
       </a>
-      <button
-        type="button"
-        id="boton-menu-movil"
-        class="boton-secundario"
-        aria-expanded="false"
-        aria-controls="menu-navegacion"
-      >
+      <button type="button" id="boton-menu-movil" class="boton-secundario" aria-expanded="false"
+        aria-controls="menu-navegacion">
         Menú
       </button>
 
@@ -363,7 +384,7 @@
     </section>
 
     <!-- Resultados filtrados -->
-    <section id="lista-libros-filtrados" class="grid-libros" aria-live="polite"></section>
+    <div id="lista-libros-filtrados" class="grid-libros" aria-live="polite"></div>
 
     <!-- Categorías y Documentación -->
     <section class="bloque-seccion">
@@ -377,30 +398,14 @@
       <div id="contenido-pestana"></div>
 
       <!-- Vista de Categorías -->
-      <div id="grid-resumen-categorias" class="grid-resumen-categorias" role="region" aria-label="Resumen interactivo por categoría">
-        <div class="tarjeta-categoria-interactiva" data-cat-tarjeta="Venta">
-          <h3>Venta</h3>
-          <p>Libros a precio accesible entre miembros de la comunidad.</p>
-          <span class="contador-libros-cat" id="cont-venta">0 libros</span>
-        </div>
-
-        <div class="tarjeta-categoria-interactiva" data-cat-tarjeta="Donación">
-          <h3>Donación</h3>
-          <p>Ejemplares cedidos de forma gratuita para fomentar la lectura.</p>
-          <span class="contador-libros-cat" id="cont-donacion">0 libros</span>
-        </div>
-
-        <div class="tarjeta-categoria-interactiva" data-cat-tarjeta="Intercambio">
-          <h3>Intercambio</h3>
-          <p>Trueque directo de libros entre lectores de la misma zona.</p>
-          <span class="contador-libros-cat" id="cont-intercambio">0 libros</span>
-        </div>
-      </div>
+      <div id="grid-resumen-categorias" class="grid-resumen-categorias" role="region"
+        aria-label="Resumen interactivo por categoría"></div>
 
       <!-- Vista de Documentación -->
-      <div id="panel-documentacion-detalle" class="panel-documentacion-detalle" role="region" aria-label="Documentación detallada">
+      <div id="panel-documentacion-detalle" class="panel-documentacion-detalle" role="region"
+        aria-label="Documentación detallada">
         <div class="ficha-doc">
-          <h4>1. Filtros por categoría y área</h4>
+          <h3>1. Filtros por categoría y área</h3>
           <p>
             Combina el selector de <strong>Categoría</strong> (Venta, Donación, Intercambio), el selector de
             <strong>Área</strong> (Software y Tecnología, Literatura, Ciencias, Ciencias Sociales) y el buscador
@@ -409,7 +414,7 @@
         </div>
 
         <div class="ficha-doc">
-          <h4>2. Criterios de clasificación de libros</h4>
+          <h3>2. Criterios de clasificación de libros</h3>
           <p>
             Cada ejemplar indica su modalidad de disponibilidad y su área temática para facilitar que los vecinos
             encuentren material académico o recreativo de forma ordenada.
@@ -417,7 +422,7 @@
         </div>
 
         <div class="ficha-doc">
-          <h4>3. Recomendaciones para el intercambio y la donación</h4>
+          <h3>3. Recomendaciones para el intercambio y la donación</h3>
           <p>
             Revisa que el libro tenga sus páginas completas, acuerda un punto de encuentro claro y verifica la
             disponibilidad antes de coordinar la entrega.
@@ -426,7 +431,7 @@
       </div>
     </section>
 
-    <!-- CRUD de Categorías -->
+    <!-- CRUD de Categorías (6 campos, 5 tipos de controles, validación en JS) -->
     <section id="panel-crud-categorias" class="bloque-seccion" aria-labelledby="titulo-crud-categorias">
       <h2 id="titulo-crud-categorias">Administración de Categorías (CRUD)</h2>
       <p>Crea, edita o elimina categorías de participación y consulta su disponibilidad actual.</p>
@@ -435,17 +440,15 @@
         <form id="form-crud-categoria" class="formulario-crud-categoria" novalidate>
           <input type="hidden" id="id-categoria-edicion" value="">
 
+          <!-- 1. Text -->
           <div class="campo-crud">
-            <label for="input-nombre-categoria">Nombre de la categoría</label>
-            <input
-              type="text"
-              id="input-nombre-categoria"
-              placeholder="Ej. Préstamo Comunitario"
-            >
+            <label for="input-nombre-categoria">1. Nombre de la categoría</label>
+            <input type="text" id="input-nombre-categoria" placeholder="Ej. Préstamo Comunitario">
           </div>
 
+          <!-- 2. Select -->
           <div class="campo-crud">
-            <label for="select-modalidad-base">Modalidad de filtro asociada</label>
+            <label for="select-modalidad-base">2. Modalidad de filtro asociada</label>
             <select id="select-modalidad-base">
               <option value="Venta">Venta</option>
               <option value="Donación">Donación</option>
@@ -453,13 +456,39 @@
             </select>
           </div>
 
+          <!-- 3. Number -->
           <div class="campo-crud">
-            <label for="input-descripcion-categoria">Descripción breve</label>
-            <textarea
-              id="input-descripcion-categoria"
-              rows="3"
-              placeholder="Describe cómo funciona esta categoría para los lectores..."
-            ></textarea>
+            <label for="input-max-ejemplares">3. Límite de ejemplares por usuario (1 a 20)</label>
+            <input type="number" id="input-max-ejemplares" placeholder="Ej. 5">
+          </div>
+
+          <!-- 4. Radio -->
+          <div class="campo-crud">
+            <label>4. Nivel de prioridad comunitaria</label>
+            <div class="grupo-radio">
+              <label>
+                <input type="radio" name="prioridadCategoria" value="Alta"> Alta
+              </label>
+              <label>
+                <input type="radio" name="prioridadCategoria" value="Media" checked> Media
+              </label>
+              <label>
+                <input type="radio" name="prioridadCategoria" value="Baja"> Baja
+              </label>
+            </div>
+          </div>
+
+          <!-- 5. Textarea -->
+          <div class="campo-crud">
+            <label for="input-descripcion-categoria">5. Descripción breve</label>
+            <textarea id="input-descripcion-categoria" rows="3"
+              placeholder="Describe cómo funciona esta categoría para los lectores..."></textarea>
+          </div>
+
+          <!-- 6. Checkbox -->
+          <div class="campo-crud-inline">
+            <input type="checkbox" id="check-categoria-activa" checked>
+            <label for="check-categoria-activa">6. Categoría habilitada en el catálogo</label>
           </div>
 
           <p id="mensaje-crud-categoria" class="mensaje-feedback" role="status" aria-live="polite"></p>
@@ -481,6 +510,7 @@
                 <th>Categoría</th>
                 <th>Descripción</th>
                 <th>Modalidad</th>
+                <th>Detalles</th>
                 <th style="text-align: center;">Acciones</th>
               </tr>
             </thead>
@@ -493,10 +523,10 @@
 
   <footer id="pie-pagina">
     <div class="contenedor-footer">
-      <p>LibroVecino &mdash; Plataforma Comunitaria de Intercambio, Venta y Donación de Libros.</p>
+      <p>LibroVecino — Plataforma Comunitaria de Intercambio, Venta y Donación de Libros.</p>
     </div>
   </footer>
 
-  <script src="categorias.js"></script>
+  <script src="javascript/categorias.js"></script>
 </body>
 </html>

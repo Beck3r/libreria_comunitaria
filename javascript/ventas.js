@@ -68,13 +68,15 @@ function validar(campo, correcto, mensaje) {
 function validarTipo() {
     return validar('tipo', tipo.value !== '', 'Seleccione un tipo.');
 }
+
 function validarLibro() {
     const tituloLibro = libro.value.trim();
+    const tieneLetras = /[a-zA-ZáéíóúÁÉÍÓÚñÑ]/.test(tituloLibro);
 
     return validar(
         'libro',
-        tituloLibro.length >= 2,
-        'Ingrese un título de al menos 2 caracteres.'
+        tituloLibro.length >= 2 && tieneLetras,
+        'Ingrese un título válido (mínimo 2 caracteres y al menos una letra).'
     );
 }
 
@@ -82,8 +84,21 @@ function validarCliente() {
     return validar('cliente', /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+$/.test(cliente.value.trim()) && cliente.value.trim().length >= 3, 'Ingrese un nombre válido.');
 }
 function validarFecha() {
-    return validar('fecha', fecha.value !== '' && new Date(fecha.value + 'T00:00:00') <= new Date(), 'Ingrese una fecha válida que no sea futura.');
+    if (fecha.value === '') {
+        return validar('fecha', false, 'Seleccione una fecha.');
+    }
+    const seleccionada = new Date(fecha.value + 'T00:00:00');
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    const minima = new Date('2020-01-01T00:00:00');
+
+    return validar(
+        'fecha',
+        seleccionada >= minima && seleccionada <= hoy,
+        'Ingrese una fecha válida (entre 2020 y hoy).'
+    );
 }
+
 function precioEsValido() {
     const valor = precio.value.trim();
     const importe = Number(valor);

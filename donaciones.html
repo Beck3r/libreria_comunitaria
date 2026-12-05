@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,6 +10,7 @@
   <link rel="stylesheet" href="css/donaciones.css" />
   <link rel="icon" href="img/donacion.png" />
 </head>
+
 <body data-pagina="donaciones">
 
   <header id="encabezado-principal">
@@ -18,14 +20,16 @@
         <span>LibroVecino</span>
       </a>
 
-      <button type="button" id="boton-menu-movil" class="boton-secundario" aria-expanded="false" aria-controls="menu-navegacion">Menú</button>
+      <button type="button" id="boton-menu-movil" class="boton-secundario" aria-expanded="false"
+        aria-controls="menu-navegacion">Menú</button>
 
       <nav id="menu-navegacion" class="menu" aria-label="Navegación principal">
         <ul class="lista-menu">
           <li><a href="index.html" class="enlace-nav" data-seccion="inicio">Inicio</a></li>
           <li><a href="catalogo.html" class="enlace-nav" data-seccion="catalogo">Libros Disponibles</a></li>
-          <li><a href="publicar.html" class="enlace-nav" data-seccion="publicar">Publicar</a></li>
-          <li><a href="donaciones.html" class="enlace-nav activo" data-seccion="donaciones">Donaciones e Intercambios</a></li>
+          <li><a href="categorias.html" class="enlace-nav" data-seccion="categorias">Categorías y Doc.</a></li>
+          <li><a href="donaciones.html" class="enlace-nav activo" data-seccion="donaciones">Donaciones e
+              Intercambios</a></li>
           <li><a href="resenas.html" class="enlace-nav" data-seccion="resenas">Reseñas</a></li>
           <li><a href="ventas.html" class="enlace-nav" data-seccion="ventas">Ventas</a></li>
         </ul>
@@ -40,7 +44,8 @@
   <main id="contenido-principal" class="contenedor-principal">
     <section class="seccion-bienvenida">
       <h1 style="margin-top: 0; color: #0f172a;">Donaciones e Intercambios</h1>
-      <p>Aquí puedes solicitar un libro que alguien done o proponer un intercambio. Revisa primero cómo funciona y luego llena el formulario.</p>
+      <p>Aquí puedes solicitar un libro que alguien done o proponer un intercambio. Revisa primero cómo funciona y luego
+        llena el formulario.</p>
     </section>
 
     <div class="grid-donaciones">
@@ -51,7 +56,8 @@
 
         <div class="acordeon" id="acordeon-info">
           <div class="acordeon-item">
-            <button type="button" class="acordeon-boton" aria-expanded="false" aria-controls="panel-donar" id="boton-donar">
+            <button type="button" class="acordeon-boton" aria-expanded="false" aria-controls="panel-donar"
+              id="boton-donar">
               <span>¿Cómo donar un libro?</span><span class="acordeon-icono">+</span>
             </button>
             <div class="acordeon-panel" id="panel-donar" role="region" aria-labelledby="boton-donar">
@@ -64,25 +70,30 @@
           </div>
 
           <div class="acordeon-item">
-            <button type="button" class="acordeon-boton" aria-expanded="false" aria-controls="panel-intercambio" id="boton-intercambio">
+            <button type="button" class="acordeon-boton" aria-expanded="false" aria-controls="panel-intercambio"
+              id="boton-intercambio">
               <span>¿Cómo funciona un intercambio?</span><span class="acordeon-icono">+</span>
             </button>
             <div class="acordeon-panel" id="panel-intercambio" role="region" aria-labelledby="boton-intercambio">
-              <p>Eliges el libro que quieres y ofreces uno tuyo a cambio. El otro usuario revisa tu propuesta y decide si acepta o no.</p>
+              <p>Eliges el libro que quieres y ofreces uno tuyo a cambio. El otro usuario revisa tu propuesta y decide
+                si acepta o no.</p>
             </div>
           </div>
 
           <div class="acordeon-item">
-            <button type="button" class="acordeon-boton" aria-expanded="false" aria-controls="panel-entrega" id="boton-entrega">
+            <button type="button" class="acordeon-boton" aria-expanded="false" aria-controls="panel-entrega"
+              id="boton-entrega">
               <span>Coordinación de la entrega</span><span class="acordeon-icono">+</span>
             </button>
             <div class="acordeon-panel" id="panel-entrega" role="region" aria-labelledby="boton-entrega">
-              <p>Pónganse de acuerdo por correo en un lugar público de su sector y en un horario que les convenga a los dos.</p>
+              <p>Pónganse de acuerdo por correo en un lugar público de su sector y en un horario que les convenga a los
+                dos.</p>
             </div>
           </div>
 
           <div class="acordeon-item">
-            <button type="button" class="acordeon-boton" aria-expanded="false" aria-controls="panel-normas" id="boton-normas">
+            <button type="button" class="acordeon-boton" aria-expanded="false" aria-controls="panel-normas"
+              id="boton-normas">
               <span>Normas de la comunidad</span><span class="acordeon-icono">+</span>
             </button>
             <div class="acordeon-panel" id="panel-normas" role="region" aria-labelledby="boton-normas">
@@ -143,7 +154,8 @@
 
           <div class="grupo-campo">
             <label for="sol-mensaje">Mensaje para el usuario</label>
-            <textarea id="sol-mensaje" name="mensaje" rows="3" maxlength="200" placeholder="Cuéntale por qué te interesa el libro"></textarea>
+            <textarea id="sol-mensaje" name="mensaje" rows="3" maxlength="200"
+              placeholder="Cuéntale por qué te interesa el libro"></textarea>
             <span class="contador" id="contador-mensaje">0 / 200</span>
             <span class="error-campo" id="error-sol-mensaje"></span>
           </div>
@@ -182,4 +194,5 @@
   <script src="javascript/donaciones-validaciones.js"></script>
   <script src="javascript/donaciones-solicitudes.js"></script>
 </body>
+
 </html>

@@ -20,9 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   ];
 
-  // ==========================================
   // 1. Menú Móvil
-  // ==========================================
   var botonMenuMovil = document.getElementById("boton-menu-movil");
   var menuNavegacion = document.getElementById("menu-navegacion");
 
@@ -34,9 +32,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // ==========================================
   // 2. Carrusel de Imágenes
-  // ==========================================
+
   var carruselContenedor = document.getElementById("carrusel-principal");
   var diapositivas = document.querySelectorAll(".carrusel-diapositiva");
   var indicadores = document.querySelectorAll(".indicador-punto");
@@ -116,9 +113,8 @@ document.addEventListener("DOMContentLoaded", function () {
     carruselContenedor.addEventListener("mouseleave", iniciarAutoplay);
   }
 
-  // ==========================================
   // 3. Funciones de Datos (LocalStorage)
-  // ==========================================
+
   function obtenerUsuarios() {
     try {
       var datos = localStorage.getItem(CLAVE_USUARIOS);
@@ -172,9 +168,8 @@ document.addEventListener("DOMContentLoaded", function () {
     actualizarEstadoPerfil();
   }
 
-  // ==========================================
   // 4. Elementos DOM de Usuarios y Tabla
-  // ==========================================
+
   var selectUsuarios = document.getElementById("select-usuario-existente");
   var formUsuario = document.getElementById("form-gestion-usuario");
   var inputNombre = document.getElementById("input-nombre-usuario");
@@ -200,9 +195,8 @@ document.addEventListener("DOMContentLoaded", function () {
     mensajeUsuario.className = "mensaje-feedback " + (tipo || "exito");
   }
 
-  // ==========================================
   // 5. Renderizado de Interfaz y Tabla
-  // ==========================================
+
   function actualizarTabla() {
     try {
       if (!cuerpoTablaUsuarios) return;
@@ -316,9 +310,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // ==========================================
   // 6. Eventos de Formularios y Acciones
-  // ==========================================
+
   if (selectUsuarios) {
     selectUsuarios.addEventListener("change", function () {
       try {

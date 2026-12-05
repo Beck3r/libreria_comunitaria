@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="Nathaly Reyes Orellana" />
-  <title>Communy-Books | Reseñas y Recomendaciones</title>
+  <title>Reseñas y Recomendaciones | LibroVecino</title>
 
   <link rel="stylesheet" href="css/estilos.css" />
   <link rel="icon" href="img/resenas.png" />
@@ -281,6 +282,7 @@
     }
   </style>
 </head>
+
 <body data-pagina="resenas">
 
   <header id="encabezado-principal">
@@ -290,13 +292,8 @@
         <span>LibroVecino</span>
       </a>
 
-      <button
-        type="button"
-        id="boton-menu-movil"
-        class="boton-secundario"
-        aria-expanded="false"
-        aria-controls="menu-navegacion"
-      >
+      <button type="button" id="boton-menu-movil" class="boton-secundario" aria-expanded="false"
+        aria-controls="menu-navegacion">
         Menú
       </button>
 
@@ -304,7 +301,7 @@
         <ul class="lista-menu">
           <li><a href="index.html" class="enlace-nav" data-seccion="inicio">Inicio</a></li>
           <li><a href="catalogo.html" class="enlace-nav" data-seccion="catalogo">Libros Disponibles</a></li>
-          <li><a href="publicar.html" class="enlace-nav" data-seccion="publicar">Publicar</a></li>
+          <li><a href="categorias.html" class="enlace-nav" data-seccion="categorias">Categorías y Doc.</a></li>
           <li><a href="donaciones.html" class="enlace-nav" data-seccion="donaciones">Donaciones e Intercambios</a></li>
           <li><a href="resenas.html" class="enlace-nav activo" data-seccion="resenas">Reseñas</a></li>
           <li><a href="ventas.html" class="enlace-nav" data-seccion="ventas">Ventas</a></li>
@@ -358,12 +355,7 @@
           </select>
 
           <label for="input-buscar-resena" class="oculto">Buscar reseña</label>
-          <input
-            type="search"
-            id="input-buscar-resena"
-            name="buscarResena"
-            placeholder="Buscar libro o lector..."
-          />
+          <input type="search" id="input-buscar-resena" name="buscarResena" placeholder="Buscar libro o lector..." />
 
           <button type="button" id="btn-limpiar-filtros" class="boton-secundario">Limpiar</button>
         </div>
@@ -379,8 +371,10 @@
         <h2 style="margin-top: 0; color: #0f172a;">Recomendaciones destacadas del mes</h2>
         <ul class="lista-pasos" style="margin-bottom: 0;">
           <li><strong>Lectura ágil para intercambio:</strong> novelas cortas y cuentos de autores latinoamericanos.</li>
-          <li><strong>Textos académicos y divulgación:</strong> revisa el estado del ejemplar y el comentario del lector anterior.</li>
-          <li><strong>¿Ya terminaste un libro?</strong> Registra tu reseña en el formulario inferior para ayudar a otros vecinos.</li>
+          <li><strong>Textos académicos y divulgación:</strong> revisa el estado del ejemplar y el comentario del lector
+            anterior.</li>
+          <li><strong>¿Ya terminaste un libro?</strong> Registra tu reseña en el formulario inferior para ayudar a otros
+            vecinos.</li>
         </ul>
       </aside>
     </section>
@@ -453,12 +447,8 @@
 
             <div class="grupo-campo-crud">
               <label for="campo-comentario-resena">8. Comentario de la reseña</label>
-              <textarea
-                id="campo-comentario-resena"
-                name="comentarioResena"
-                rows="3"
-                placeholder="Escribe tu opinión sobre el libro o el estado del ejemplar..."
-              ></textarea>
+              <textarea id="campo-comentario-resena" name="comentarioResena" rows="3"
+                placeholder="Escribe tu opinión sobre el libro o el estado del ejemplar..."></textarea>
               <span id="error-comentario-resena" class="error-campo-texto"></span>
             </div>
 
@@ -492,4 +482,5 @@
 
   <script src="javascript/resenas.js"></script>
 </body>
+
 </html>

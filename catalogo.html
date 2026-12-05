@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Ricardo León Santana">
-  <title>Catálogo --- Librería Comunitaria</title>
-  <link rel="stylesheet" href="css/estilos.css"/>
-  <link rel="stylesheet" href="css/catalogo.css"/>
-  <link rel="icon" href="img/disponible.png"/>
-  
+  <title>Catálogo | LibroVecino</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+  <link rel="stylesheet" href="css/catalogo.css" />
+  <link rel="icon" href="img/disponible.png" />
+
   <style>
     .seccion-catalogo {
       padding: 2rem 1rem;
@@ -22,6 +23,7 @@
     }
   </style>
 </head>
+
 <body>
   <header id="encabezado-principal">
     <div class="contenedor-nav">
@@ -30,22 +32,17 @@
         <span>LibroVecino</span>
       </a>
 
-      <button
-        type="button"
-        id="boton-menu-movil"
-        class="boton-secundario"
-        aria-expanded="false"
-        aria-controls="menu-navegacion"
-      >Menú</button>
+      <button type="button" id="boton-menu-movil" class="boton-secundario" aria-expanded="false"
+        aria-controls="menu-navegacion">Menú</button>
 
       <nav id="menu-navegacion" class="menu" aria-label="Navegación principal">
         <ul class="lista-menu">
           <li><a href="index.html" class="enlace-nav" data-seccion="inicio">Inicio</a></li>
-          <li><a href="catalogo.html" class="enlace-nav activo" aria-current="page">Libros Disponibles</a></li>
-          <li><a href="publicar.html" class="enlace-nav" data-seccion="publicar">Publicar</a></li>
+          <li><a href="catalogo.html" class="enlace-nav activo" data-seccion="catalogo">Libros Disponibles</a></li>
+          <li><a href="categorias.html" class="enlace-nav" data-seccion="categorias">Categorías y Doc.</a></li>
           <li><a href="donaciones.html" class="enlace-nav" data-seccion="donaciones">Donaciones e Intercambios</a></li>
           <li><a href="resenas.html" class="enlace-nav" data-seccion="resenas">Reseñas</a></li>
-          <li><a href="ventas.html" class="enlace-nav" aria-current="page">Ventas</a></li>
+          <li><a href="ventas.html" class="enlace-nav" data-seccion="ventas">Ventas</a></li>
         </ul>
       </nav>
 
@@ -71,18 +68,18 @@
           <option value="intercambio">Intercambio</option>
           <option value="donacion">Donación</option>
         </select>
-        
+
         <label for="filtro-categoria">Categoría: </label>
-          <select id="filtro-categoria">
-           <option value="todas">Todas las categorías</option>
-           <option value="literatura">Literatura</option>
-            <option value="ciencia-ficcion">Ciencia ficción</option>
-            <option value="historia">Historia</option>
-           <option value="educacion">Educación</option>
-           <option value="tecnologia">Tecnología</option>
-           <option value="desarrollo-personal">Desarrollo personal</option>
-            <option value="otros">Otros</option>
-          </select>
+        <select id="filtro-categoria">
+          <option value="todas">Todas las categorías</option>
+          <option value="literatura">Literatura</option>
+          <option value="ciencia-ficcion">Ciencia ficción</option>
+          <option value="historia">Historia</option>
+          <option value="educacion">Educación</option>
+          <option value="tecnologia">Tecnología</option>
+          <option value="desarrollo-personal">Desarrollo personal</option>
+          <option value="otros">Otros</option>
+        </select>
 
         <button type="button" id="btn-limpiar-filtros" class="btn-secundario">Limpiar filtros</button>
         <button type="button" id="btn-toggle-vista" class="btn-secundario">Alternar detalles</button>
@@ -112,19 +109,19 @@
           <label for="autor-libro">Autor</label>
           <input type="text" id="autor-libro" name="autor" placeholder="Ej. Antoine de Saint-Exupéry">
         </div>
-        
+
         <div class="campo-grupo">
           <label for="categoria-libro">Categoría</label>
-            <select id="categoria-libro" name="categoria">
-              <option value="">Selecciona una categoría</option>
-              <option value="literatura">Literatura</option>
-              <option value="ciencia-ficcion">Ciencia ficción</option>
-              <option value="historia">Historia</option>
-              <option value="educacion">Educación</option>
-              <option value="tecnologia">Tecnología</option>
-              <option value="desarrollo-personal">Desarrollo personal</option>
-              <option value="otros">Otros</option>
-            </select>
+          <select id="categoria-libro" name="categoria">
+            <option value="">Selecciona una categoría</option>
+            <option value="literatura">Literatura</option>
+            <option value="ciencia-ficcion">Ciencia ficción</option>
+            <option value="historia">Historia</option>
+            <option value="educacion">Educación</option>
+            <option value="tecnologia">Tecnología</option>
+            <option value="desarrollo-personal">Desarrollo personal</option>
+            <option value="otros">Otros</option>
+          </select>
         </div>
 
         <div class="campo-grupo">
@@ -133,8 +130,8 @@
         </div>
 
         <div class="campo-grupo">
-           <label for="correo-propietario">Correo electrónico</label>
-            <input type="text" id="correo-propietario" name="correo" placeholder="Ej. usuario@gmail.com">
+          <label for="correo-propietario">Correo electrónico</label>
+          <input type="text" id="correo-propietario" name="correo" placeholder="Ej. usuario@gmail.com">
         </div>
 
         <div class="campo-grupo">
@@ -214,4 +211,5 @@
   <script src="javascript/catalogo-filtro.js"></script>
   <script src="javascript/catalogo-crud.js"></script>
 </body>
+
 </html>

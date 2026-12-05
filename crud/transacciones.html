@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,9 +10,9 @@
     <link rel="stylesheet" href="../css/ventas.css">
     <link rel="icon" href="../img/libros.png">
     <style>
-        .trans-nota { 
-            font-size: 0.85rem; 
-            font-style: italic; 
+        .trans-nota {
+            font-size: 0.85rem;
+            font-style: italic;
         }
     </style>
 
@@ -20,37 +21,36 @@
 </head>
 
 <body class="pagina-transacciones" data-pagina="ventas">
-  <header id="encabezado-principal">
-    <div class="contenedor-nav">
-      <a href="../index.html" class="marca-sitio" data-tipo="marca">
-        <span class="icono-marca" style="color: #f59e0b; font-weight: 800;">&#9733;</span>
-        <span>LibroVecino</span>
-      </a>
+    <header id="encabezado-principal">
+        <div class="contenedor-nav">
+            <a href="../index.html" class="marca-sitio" data-tipo="marca">
+                <span class="icono-marca" style="color: #f59e0b; font-weight: 800;">&#9733;</span>
+                <span>LibroVecino</span>
+            </a>
 
-      <button
-        type="button"
-        id="boton-menu-movil"
-        class="boton-secundario"
-        aria-expanded="false"
-        aria-controls="menu-navegacion"
-      >Menú</button>
+            <button type="button" id="boton-menu-movil" class="boton-secundario" aria-expanded="false"
+                aria-controls="menu-navegacion">Menú</button>
 
-      <nav id="menu-navegacion" class="menu" aria-label="Navegación principal">
-        <ul class="lista-menu">
-          <li><a href="../index.html" class="enlace-nav" data-seccion="inicio">Inicio</a></li>
-          <li><a href="../catalogo.html" class="enlace-nav" data-seccion="catalogo">Libros Disponibles</a></li>
-          <li><a href="../publicar.html" class="enlace-nav" data-seccion="publicar">Publicar</a></li>
-          <li><a href="../donaciones.html" class="enlace-nav" data-seccion="donaciones">Donaciones e Intercambios</a></li>
-          <li><a href="../resenas.html" class="enlace-nav" data-seccion="intercambios">Reseñas</a></li>
-          <li><a href="../ventas.html" class="enlace-nav activo" aria-current="page">Ventas</a></li>
-        </ul>
-      </nav>
+            <nav id="menu-navegacion" class="menu" aria-label="Navegación principal">
+                <ul class="lista-menu">
+                    <li><a href="../index.html" class="enlace-nav" data-seccion="inicio">Inicio</a></li>
+                    <li><a href="../catalogo.html" class="enlace-nav" data-seccion="catalogo">Libros Disponibles</a>
+                    </li>
+                    <li><a href="../categorias.html" class="enlace-nav" data-seccion="categorias">Categorías y Doc.</a>
+                    </li>
+                    <li><a href="../donaciones.html" class="enlace-nav" data-seccion="donaciones">Donaciones e
+                            Intercambios</a></li>
+                    <li><a href="../resenas.html" class="enlace-nav" data-seccion="resenas">Reseñas</a></li>
+                    <li><a href="../ventas.html" class="enlace-nav" data-seccion="ventas">Ventas</a></li>
+                </ul>
+            </nav>
 
-      <div id="estado-usuario-header" class="estado-usuario" style="display: flex; align-items: center; gap: 0.5rem;">
-        <span id="etiqueta-usuario-actual">Invitado</span>
-      </div>
-    </div>
-  </header>
+            <div id="estado-usuario-header" class="estado-usuario"
+                style="display: flex; align-items: center; gap: 0.5rem;">
+                <span id="etiqueta-usuario-actual">Invitado</span>
+            </div>
+        </div>
+    </header>
 
     <main class="contenedor-principal">
         <section class="seccion-bienvenida">
@@ -60,7 +60,8 @@
         </section>
         <section class="tarjeta-panel trans-lista">
             <div class="fila-botones trans-herramientas">
-                <input type="search" id="buscar" placeholder="Buscar por libro o cliente..." aria-label="Buscar transacción">
+                <input type="search" id="buscar" placeholder="Buscar por libro o cliente..."
+                    aria-label="Buscar transacción">
                 <button type="button" id="btnNuevo" class="boton-principal">Nueva transacción</button>
             </div>
             <form id="formulario" novalidate style="display: none;">
@@ -69,12 +70,16 @@
                 <div class="trans-formulario">
                     <div class="grupo-campo">
                         <label for="transaccion-tipo">Tipo de transacción</label>
-                        <select id="transaccion-tipo"><option value="">Seleccione</option><option value="Venta">Venta</option><option value="Entrega">Entrega</option></select>
+                        <select id="transaccion-tipo">
+                            <option value="">Seleccione</option>
+                            <option value="Venta">Venta</option>
+                            <option value="Entrega">Entrega</option>
+                        </select>
                         <small id="error-tipo" class="error"></small>
                     </div>
                     <div class="grupo-campo">
                         <label for="transaccion-libro">Libro</label>
-                        <input type="text" id="transaccion-libro" placeholder="Ej. Harry Potter" >
+                        <input type="text" id="transaccion-libro" placeholder="Ej. Harry Potter">
                         <small id="error-libro" class="error"></small>
                     </div>
                     <div class="grupo-campo">
@@ -94,22 +99,35 @@
                     </div>
                     <div class="grupo-campo">
                         <span>Método de pago</span>
-                        <label><input type="radio" name="metodo" value="Efectivo"> Efectivo</label> <label><input type="radio" name="metodo" value="Transferencia"> Transferencia</label> <label><input type="radio" name="metodo" value="Tarjeta"> Tarjeta</label>
+                        <label><input type="radio" name="metodo" value="Efectivo"> Efectivo</label> <label><input
+                                type="radio" name="metodo" value="Transferencia"> Transferencia</label> <label><input
+                                type="radio" name="metodo" value="Tarjeta"> Tarjeta</label>
                         <small id="error-metodo" class="error"></small>
                     </div>
                     <div class="grupo-campo">
                         <label for="transaccion-entrega">Modalidad de entrega</label>
-                        <select id="transaccion-entrega"><option value="">Seleccione</option><option value="encuentro">Punto de encuentro</option><option value="domicilio">Entrega a domicilio</option><option value="interprovincial">Envío interprovincial</option></select>
+                        <select id="transaccion-entrega">
+                            <option value="">Seleccione</option>
+                            <option value="encuentro">Punto de encuentro</option>
+                            <option value="domicilio">Entrega a domicilio</option>
+                            <option value="interprovincial">Envío interprovincial</option>
+                        </select>
                         <small id="error-entrega" class="error"></small>
                     </div>
                     <div class="grupo-campo">
                         <label for="transaccion-estado">Estado</label>
-                        <select id="transaccion-estado"><option value="">Seleccione</option><option value="Pendiente">Pendiente</option><option value="Completada">Completada</option><option value="Cancelada">Cancelada</option></select>
+                        <select id="transaccion-estado">
+                            <option value="">Seleccione</option>
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="Completada">Completada</option>
+                            <option value="Cancelada">Cancelada</option>
+                        </select>
                         <small id="error-estado" class="error"></small>
                     </div>
                     <div class="grupo-campo">
                         <span>Confirmación de datos</span>
-                        <label><input type="checkbox" id="transaccion-confirmacion"> Confirmo que los datos son correctos.</label>
+                        <label><input type="checkbox" id="transaccion-confirmacion"> Confirmo que los datos son
+                            correctos.</label>
                         <small id="error-confirmacion" class="error"></small>
                     </div>
                 </div>
@@ -122,17 +140,32 @@
             <h2>Transacciones registradas</h2>
             <div class="trans-tabla">
                 <table>
-                    <thead><tr><th>ID</th><th>Tipo</th><th>Libro</th><th>Cliente</th><th>Fecha</th><th>Precio</th><th>Pago</th><th>Entrega</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tipo</th>
+                            <th>Libro</th>
+                            <th>Cliente</th>
+                            <th>Fecha</th>
+                            <th>Precio</th>
+                            <th>Pago</th>
+                            <th>Entrega</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
                     <tbody id="cuerpoTabla"></tbody>
                 </table>
             </div>
             <p class="trans-nota">Los pagos y entregas son simulados.</p>
         </section>
     </main>
-  <footer id="pie-pagina">
-    <div class="contenedor-footer">
-      <p>Communy-Books &mdash; Plataforma Comunitaria de Intercambio, Venta y Donación de Libros.</p>
-    </div>
-  </footer>
+    <footer id="pie-pagina">
+        <div class="contenedor-footer">
+            <p>Communy-Books &mdash; Plataforma Comunitaria de Intercambio, Venta y Donación de Libros.</p>
+        </div>
+    </footer>
 </body>
+
 </html>

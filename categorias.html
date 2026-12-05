@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="Altamirano Barba Joanneth" />
-  <title>Categorías y Documentación | Communy-Books</title>
+  <title>Categorías y Documentación | LibroVecino</title>
 
   <!-- Hoja de estilo externa -->
-  <link rel="stylesheet" href="estilos.css" />
-  <link rel="icon" href="categorias.png"/>
+  <link rel="stylesheet" href="./css/estilos.css" />
+  <link rel="icon" href="img/categorias.png" />
 
   <style>
     .bloque-seccion {
@@ -158,9 +158,122 @@
       color: #0f172a;
     }
 
+    /* CRUD de categorías acorde a la estética de tarjetas y botones del sitio */
+    .grid-crud-categorias {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 1.5rem;
+      margin-top: 1rem;
+      align-items: start;
+    }
+
+    .formulario-crud-categoria .campo-crud {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .formulario-crud-categoria label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #0f172a;
+    }
+
+    .formulario-crud-categoria input,
+    .formulario-crud-categoria select,
+    .formulario-crud-categoria textarea {
+      padding: 0.55rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background-color: #ffffff;
+      color: #1e293b;
+    }
+
+    .formulario-crud-categoria input:focus,
+    .formulario-crud-categoria select:focus,
+    .formulario-crud-categoria textarea:focus {
+      outline: 2px solid #0f766e;
+      outline-offset: 1px;
+    }
+
+    .contenedor-tabla-crud {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background-color: #ffffff;
+    }
+
+    .tabla-crud-categorias {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .tabla-crud-categorias thead th {
+      background-color: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid #0f766e;
+      border-right: 1px solid #e2e8f0;
+    }
+
+    .tabla-crud-categorias thead th:last-child {
+      border-right: none;
+      text-align: center;
+    }
+
+    .tabla-crud-categorias tbody td {
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1px solid #eef2f6;
+      border-right: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    .tabla-crud-categorias tbody td:last-child {
+      border-right: none;
+      text-align: center;
+    }
+
+    .tabla-crud-categorias tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tabla-crud-categorias tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .acciones-fila-crud {
+      display: inline-flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .acciones-fila-crud .boton-secundario,
+    .acciones-fila-crud .boton-peligro {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+    }
+
     .contenedor-footer p {
       margin: 0;
       text-align: center;
+    }
+
+    @media (max-width: 820px) {
+      .grid-crud-categorias {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -187,8 +300,10 @@
           <li><a href="index.html" class="enlace-nav" data-seccion="inicio">Inicio</a></li>
           <li><a href="catalogo.html" class="enlace-nav" data-seccion="catalogo">Libros Disponibles</a></li>
           <li><a href="categorias.html" class="enlace-nav activo" data-seccion="categorias">Categorías y Doc.</a></li>
-          <li><a href="publicar.html" class="enlace-nav" data-seccion="publicar">Publicar / Donar</a></li>
-          <li><a href="intercambios.html" class="enlace-nav" data-seccion="intercambios">Intercambios y Reseñas</a></li>
+          <li><a href="donaciones.html" class="enlace-nav" data-seccion="donaciones">Donaciones e Intercambios</a></li>
+          <li><a href="resenas.html" class="enlace-nav" data-seccion="resenas">Reseñas</a></li>
+          <li><a href="ventas.html" class="enlace-nav" data-seccion="ventas">Ventas</a></li>
+          
         </ul>
       </nav>
 
@@ -202,8 +317,8 @@
     <section class="bloque-seccion" style="margin-top: 1.5rem;">
       <h1 style="margin-top: 0; color: #0f172a;">Categorías de Libros y Documentación</h1>
       <p>
-        Explora los libros mediante <strong>filtros por categoría y área</strong>, revisa la información de
-        <strong>categorías</strong> y consulta la <strong>documentación</strong> de la librería comunitaria.
+        Explora los libros mediante <strong>filtros por categoría y área</strong>, administra las
+        <strong>categorías</strong> con el CRUD y consulta la <strong>documentación</strong> de la librería comunitaria.
       </p>
     </section>
 
@@ -303,15 +418,78 @@
         </div>
       </div>
     </section>
+
+    <!-- CRUD de Categorías -->
+    <section id="panel-crud-categorias" class="bloque-seccion" aria-labelledby="titulo-crud-categorias">
+      <h2 id="titulo-crud-categorias">Administración de Categorías (CRUD)</h2>
+      <p>Crea, edita o elimina categorías de participación y consulta su disponibilidad actual.</p>
+
+      <div class="grid-crud-categorias">
+        <form id="form-crud-categoria" class="formulario-crud-categoria" novalidate>
+          <input type="hidden" id="id-categoria-edicion" value="" />
+
+          <div class="campo-crud">
+            <label for="input-nombre-categoria">Nombre de la categoría</label>
+            <input
+              type="text"
+              id="input-nombre-categoria"
+              placeholder="Ej. Préstamo Comunitario"
+            />
+          </div>
+
+          <div class="campo-crud">
+            <label for="select-modalidad-base">Modalidad de filtro asociada</label>
+            <select id="select-modalidad-base">
+              <option value="Venta">Venta</option>
+              <option value="Donación">Donación</option>
+              <option value="Intercambio">Intercambio</option>
+            </select>
+          </div>
+
+          <div class="campo-crud">
+            <label for="input-descripcion-categoria">Descripción breve</label>
+            <textarea
+              id="input-descripcion-categoria"
+              rows="3"
+              placeholder="Describe cómo funciona esta categoría para los lectores..."
+            ></textarea>
+          </div>
+
+          <p id="mensaje-crud-categoria" class="mensaje-feedback" role="status" aria-live="polite"></p>
+
+          <div class="fila-botones">
+            <button type="submit" id="btn-guardar-categoria" class="boton-principal">
+              Guardar categoría
+            </button>
+            <button type="button" id="btn-cancelar-edicion-categoria" class="boton-secundario">
+              Limpiar / Cancelar
+            </button>
+          </div>
+        </form>
+
+        <div class="contenedor-tabla-crud">
+          <table class="tabla-crud-categorias">
+            <thead>
+              <tr>
+                <th>Categoría</th>
+                <th>Descripción</th>
+                <th>Modalidad</th>
+                <th style="text-align: center;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla-categorias"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer id="pie-pagina">
     <div class="contenedor-footer">
-      <p>Communy-Books &mdash; Plataforma Comunitaria de Intercambio, Venta y Donación de Libros.</p>
+      <p>LibroVecino &mdash; Plataforma Comunitaria de Intercambio, Venta y Donación de Libros.</p>
     </div>
   </footer>
 
-  <script src="funcionalidades.js"></script>
   <script src="categorias.js"></script>
 </body>
 </html>

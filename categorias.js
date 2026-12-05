@@ -1,5 +1,28 @@
-(function () {
-  const librosCatalogo = [
+document.addEventListener("DOMContentLoaded", function () {
+  var CLAVE_CATEGORIAS = "librovecino_categorias_crud_v1";
+
+  var categoriasIniciales = [
+    {
+      id: "cat-venta",
+      nombre: "Venta",
+      modalidad: "Venta",
+      descripcion: "Libros a precio accesible entre miembros de la comunidad."
+    },
+    {
+      id: "cat-donacion",
+      nombre: "Donación",
+      modalidad: "Donación",
+      descripcion: "Ejemplares cedidos de forma gratuita para fomentar la lectura."
+    },
+    {
+      id: "cat-intercambio",
+      nombre: "Intercambio",
+      modalidad: "Intercambio",
+      descripcion: "Trueque directo de libros entre lectores de la misma zona."
+    }
+  ];
+
+  var librosCatalogo = [
     { titulo: "Ingeniería de Software", autor: "Ian Sommerville", categoria: "Intercambio", area: "Software y Tecnología" },
     { titulo: "Crónica de una Muerte Anunciada", autor: "Gabriel García Márquez", categoria: "Donación", area: "Literatura" },
     { titulo: "Cálculo Diferencial e Integral", autor: "Ron Larson", categoria: "Venta", area: "Ciencias" },
@@ -8,28 +31,237 @@
     { titulo: "Rayuela", autor: "Julio Cortázar", categoria: "Donación", area: "Literatura" }
   ];
 
-  const infoPestanas = {
+  var infoPestanas = {
     categorias:
       "<p><strong>Categorías disponibles:</strong> Selecciona una tarjeta para filtrar los libros por <em>Venta</em>, <em>Donación</em> o <em>Intercambio</em>.</p>",
     documentacion:
       "<p><strong>Documentación de la sección:</strong> Guías rápidas sobre el uso de filtros, organización por categoría/área y buenas prácticas en la comunidad.</p>"
   };
 
-  const mapaIdsContadores = {
+  var mapaIdsContadores = {
     "Venta": "cont-venta",
     "Donación": "cont-donacion",
     "Intercambio": "cont-intercambio"
   };
 
-  const selCategoria = document.getElementById("filtro-categoria");
-  const selArea = document.getElementById("filtro-area");
-  const inpBusqueda = document.getElementById("busqueda-texto");
-  const btnReset = document.getElementById("btn-reset-filtros");
-  const contenedorLibros = document.getElementById("lista-libros-filtrados");
-  const gridCategorias = document.getElementById("grid-resumen-categorias");
-  const panelDocumentacion = document.getElementById("panel-documentacion-detalle");
-  const botonesPestana = document.querySelectorAll(".boton-pestana");
-  const contenidoPestana = document.getElementById("contenido-pestana");
+  var selCategoria = document.getElementById("filtro-categoria");
+  var selArea = document.getElementById("filtro-area");
+  var inpBusqueda = document.getElementById("busqueda-texto");
+  var btnReset = document.getElementById("btn-reset-filtros");
+  var contenedorLibros = document.getElementById("lista-libros-filtrados");
+  var gridCategorias = document.getElementById("grid-resumen-categorias");
+  var panelDocumentacion = document.getElementById("panel-documentacion-detalle");
+  var botonesPestana = document.querySelectorAll(".boton-pestana");
+  var contenidoPestana = document.getElementById("contenido-pestana");
+
+  // Elementos del CRUD de categorías
+  var formCategoria = document.getElementById("form-crud-categoria");
+  var inputIdCategoria = document.getElementById("id-categoria-edicion");
+  var inputNombreCategoria = document.getElementById("input-nombre-categoria");
+  var selectModalidadBase = document.getElementById("select-modalidad-base");
+  var inputDescripcionCategoria = document.getElementById("input-descripcion-categoria");
+  var mensajeCrudCategoria = document.getElementById("mensaje-crud-categoria");
+  var btnGuardarCategoria = document.getElementById("btn-guardar-categoria");
+  var btnCancelarEdicion = document.getElementById("btn-cancelar-edicion-categoria");
+  var cuerpoTablaCategorias = document.getElementById("cuerpo-tabla-categorias");
+
+  // Menú móvil en esta vista
+  var botonMenuMovil = document.getElementById("boton-menu-movil");
+  var menuNavegacion = document.getElementById("menu-navegacion");
+  if (botonMenuMovil && menuNavegacion) {
+    botonMenuMovil.addEventListener("click", function () {
+      var estaAbierto = menuNavegacion.classList.toggle("abierto");
+      botonMenuMovil.setAttribute("aria-expanded", String(estaAbierto));
+    });
+  }
+
+  function mostrarMensajeCrud(texto, tipo) {
+    if (!mensajeCrudCategoria) return;
+    mensajeCrudCategoria.textContent = texto;
+    mensajeCrudCategoria.className = "mensaje-feedback " + (tipo || "exito");
+  }
+
+  function obtenerCategorias() {
+    try {
+      var raw = localStorage.getItem(CLAVE_CATEGORIAS);
+      if (!raw) {
+        localStorage.setItem(CLAVE_CATEGORIAS, JSON.stringify(categoriasIniciales));
+        return categoriasIniciales.slice();
+      }
+      var parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
+      return categoriasIniciales.slice();
+    } catch (error) {
+      console.error("Error al leer categorías desde localStorage:", error);
+      return categoriasIniciales.slice();
+    }
+  }
+
+  function guardarCategorias(lista) {
+    try {
+      localStorage.setItem(CLAVE_CATEGORIAS, JSON.stringify(lista));
+    } catch (error) {
+      console.error("Error al guardar categorías en localStorage:", error);
+      mostrarMensajeCrud("No se pudieron guardar los cambios en localStorage.", "error");
+    }
+  }
+
+  function sincronizarSelectorFiltroCategorias(categorias) {
+    if (!selCategoria) return;
+    var valorActual = selCategoria.value || "todas";
+    var modalidadesBase = ["Venta", "Donación", "Intercambio"];
+    var opciones = [{ value: "todas", label: "Todas las categorías" }];
+
+    modalidadesBase.forEach(function (mod) {
+      opciones.push({ value: mod, label: mod });
+    });
+
+    categorias.forEach(function (cat) {
+      var yaExiste = opciones.some(function (op) {
+        return op.value.toLowerCase() === cat.nombre.toLowerCase();
+      });
+      if (!yaExiste) {
+        opciones.push({ value: cat.modalidad, label: cat.nombre });
+      }
+    });
+
+    selCategoria.innerHTML = "";
+    opciones.forEach(function (op) {
+      var opt = document.createElement("option");
+      opt.value = op.value;
+      opt.textContent = op.label;
+      if (op.value === valorActual) {
+        opt.selected = true;
+      }
+      selCategoria.appendChild(opt);
+    });
+  }
+
+  function renderizarTarjetasCategorias(categorias) {
+    if (!gridCategorias) return;
+    gridCategorias.innerHTML = "";
+
+    categorias.forEach(function (cat) {
+      var tarjeta = document.createElement("div");
+      tarjeta.className = "tarjeta-categoria-interactiva";
+      tarjeta.setAttribute("data-cat-tarjeta", cat.modalidad);
+
+      var total = librosCatalogo.filter(function (l) {
+        return l.categoria === cat.modalidad;
+      }).length;
+
+      var idContador = mapaIdsContadores[cat.modalidad] || "";
+
+      tarjeta.innerHTML =
+        "<h4>" + cat.nombre + "</h4>" +
+        "<p>" + cat.descripcion + "</p>" +
+        '<span class="contador-libros-cat"' + (idContador ? ' id="' + idContador + '"' : "") + ">" +
+        total + " " + (total === 1 ? "libro" : "libros") +
+        "</span>";
+
+      tarjeta.addEventListener("click", function () {
+        var catElegida = tarjeta.getAttribute("data-cat-tarjeta");
+        if (selCategoria) {
+          selCategoria.value = selCategoria.value === catElegida ? "todas" : catElegida;
+        }
+        aplicarFiltros();
+      });
+
+      gridCategorias.appendChild(tarjeta);
+    });
+  }
+
+  function renderizarTablaCategorias() {
+    try {
+      if (!cuerpoTablaCategorias) return;
+      var categorias = obtenerCategorias();
+      cuerpoTablaCategorias.innerHTML = "";
+
+      if (categorias.length === 0) {
+        cuerpoTablaCategorias.innerHTML =
+          '<tr><td colspan="4" style="text-align: center; color: #64748b; padding: 1.25rem;">No hay categorías registradas.</td></tr>';
+        return;
+      }
+
+      categorias.forEach(function (cat) {
+        var fila = document.createElement("tr");
+        fila.innerHTML =
+          "<td><strong>" + cat.nombre + "</strong></td>" +
+          "<td>" + cat.descripcion + "</td>" +
+          '<td><span class="etiqueta-libro">' + cat.modalidad + "</span></td>" +
+          '<td><div class="acciones-fila-crud">' +
+          '<button type="button" class="boton-secundario btn-editar-categoria" data-id="' + cat.id + '">Editar</button>' +
+          '<button type="button" class="boton-peligro btn-eliminar-categoria" data-id="' + cat.id + '">Eliminar</button>' +
+          "</div></td>";
+        cuerpoTablaCategorias.appendChild(fila);
+      });
+
+      cuerpoTablaCategorias.querySelectorAll(".btn-editar-categoria").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idEditar = btn.getAttribute("data-id");
+          var lista = obtenerCategorias();
+          var encontrada = lista.find(function (item) {
+            return item.id === idEditar;
+          });
+          if (encontrada) {
+            if (inputIdCategoria) inputIdCategoria.value = encontrada.id;
+            if (inputNombreCategoria) inputNombreCategoria.value = encontrada.nombre;
+            if (selectModalidadBase) selectModalidadBase.value = encontrada.modalidad;
+            if (inputDescripcionCategoria) inputDescripcionCategoria.value = encontrada.descripcion;
+            if (btnGuardarCategoria) btnGuardarCategoria.textContent = "Actualizar categoría";
+            mostrarMensajeCrud('Editando "' + encontrada.nombre + '".', "exito");
+          }
+        });
+      });
+
+      cuerpoTablaCategorias.querySelectorAll(".btn-eliminar-categoria").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          try {
+            var idEliminar = btn.getAttribute("data-id");
+            var lista = obtenerCategorias();
+            var encontrada = lista.find(function (item) {
+              return item.id === idEliminar;
+            });
+            if (!encontrada) return;
+
+            var confirmar = confirm(
+              '¿Estás seguro de que deseas eliminar la categoría "' + encontrada.nombre + '"?'
+            );
+            if (!confirmar) return;
+
+            var nuevaLista = lista.filter(function (item) {
+              return item.id !== idEliminar;
+            });
+            guardarCategorias(nuevaLista);
+
+            if (inputIdCategoria && inputIdCategoria.value === idEliminar) {
+              limpiarFormularioCrud();
+            }
+
+            refrescarTodoCategorias();
+            mostrarMensajeCrud('Categoría "' + encontrada.nombre + '" eliminada.', "exito");
+          } catch (error) {
+            console.error("Error al eliminar categoría:", error);
+            mostrarMensajeCrud("No se pudo eliminar la categoría.", "error");
+          }
+        });
+      });
+    } catch (error) {
+      console.error("Error al renderizar tabla de categorías:", error);
+    }
+  }
+
+  function limpiarFormularioCrud() {
+    if (formCategoria) formCategoria.reset();
+    if (inputIdCategoria) inputIdCategoria.value = "";
+    if (btnGuardarCategoria) btnGuardarCategoria.textContent = "Guardar categoría";
+    if (mensajeCrudCategoria) {
+      mensajeCrudCategoria.textContent = "";
+      mensajeCrudCategoria.className = "mensaje-feedback";
+    }
+  }
 
   function mostrarLibros(lista) {
     if (!contenedorLibros) return;
@@ -40,23 +272,22 @@
       return;
     }
 
-    lista.forEach((libro) => {
-      const tarjeta = document.createElement("article");
+    lista.forEach(function (libro) {
+      var tarjeta = document.createElement("article");
       tarjeta.setAttribute("data-categoria", libro.categoria);
       tarjeta.setAttribute("data-area", libro.area);
-      tarjeta.innerHTML = `
-        <h3>${libro.titulo}</h3>
-        <p><strong>Autor:</strong> ${libro.autor}</p>
-        <span class="etiqueta-libro">${libro.categoria}</span>
-        <span class="etiqueta-libro">${libro.area}</span>
-      `;
+      tarjeta.innerHTML =
+        "<h3>" + libro.titulo + "</h3>" +
+        "<p><strong>Autor:</strong> " + libro.autor + "</p>" +
+        '<span class="etiqueta-libro">' + libro.categoria + "</span>" +
+        '<span class="etiqueta-libro">' + libro.area + "</span>";
       contenedorLibros.appendChild(tarjeta);
     });
   }
 
   function marcarTarjetaActiva(categoriaActiva) {
-    document.querySelectorAll(".tarjeta-categoria-interactiva").forEach((tarjeta) => {
-      const esActiva = tarjeta.getAttribute("data-cat-tarjeta") === categoriaActiva;
+    document.querySelectorAll(".tarjeta-categoria-interactiva").forEach(function (tarjeta) {
+      var esActiva = tarjeta.getAttribute("data-cat-tarjeta") === categoriaActiva;
       tarjeta.classList.toggle("seleccionada", esActiva);
     });
   }
@@ -64,14 +295,14 @@
   function aplicarFiltros() {
     if (!selCategoria || !selArea || !inpBusqueda) return;
 
-    const cat = selCategoria.value;
-    const area = selArea.value;
-    const texto = inpBusqueda.value.trim().toLowerCase();
+    var cat = selCategoria.value;
+    var area = selArea.value;
+    var texto = inpBusqueda.value.trim().toLowerCase();
 
-    const filtrados = librosCatalogo.filter((libro) => {
-      const coincideCat = cat === "todas" || libro.categoria === cat;
-      const coincideArea = area === "todas" || libro.area === area;
-      const coincideTexto =
+    var filtrados = librosCatalogo.filter(function (libro) {
+      var coincideCat = cat === "todas" || libro.categoria === cat;
+      var coincideArea = area === "todas" || libro.area === area;
+      var coincideTexto =
         texto === "" ||
         libro.titulo.toLowerCase().includes(texto) ||
         libro.autor.toLowerCase().includes(texto);
@@ -84,11 +315,13 @@
   }
 
   function actualizarContadoresCategorias() {
-    Object.keys(mapaIdsContadores).forEach((catNombre) => {
-      const total = librosCatalogo.filter((l) => l.categoria === catNombre).length;
-      const spanCont = document.getElementById(mapaIdsContadores[catNombre]);
+    Object.keys(mapaIdsContadores).forEach(function (catNombre) {
+      var total = librosCatalogo.filter(function (l) {
+        return l.categoria === catNombre;
+      }).length;
+      var spanCont = document.getElementById(mapaIdsContadores[catNombre]);
       if (spanCont) {
-        spanCont.textContent = `${total} ${total === 1 ? "libro" : "libros"}`;
+        spanCont.textContent = total + " " + (total === 1 ? "libro" : "libros");
       }
     });
   }
@@ -97,7 +330,7 @@
     if (!contenidoPestana || !gridCategorias || !panelDocumentacion) return;
     contenidoPestana.innerHTML = infoPestanas[vista] || "";
 
-    botonesPestana.forEach((b) => {
+    botonesPestana.forEach(function (b) {
       b.classList.toggle("activa", b.getAttribute("data-vista") === vista);
     });
 
@@ -107,7 +340,78 @@
     } else {
       gridCategorias.style.display = "grid";
       panelDocumentacion.style.display = "none";
+      renderizarTarjetasCategorias(obtenerCategorias());
+      actualizarContadoresCategorias();
+      marcarTarjetaActiva(selCategoria ? selCategoria.value : "todas");
     }
+  }
+
+  function refrescarTodoCategorias() {
+    var categorias = obtenerCategorias();
+    sincronizarSelectorFiltroCategorias(categorias);
+    renderizarTarjetasCategorias(categorias);
+    renderizarTablaCategorias();
+    actualizarContadoresCategorias();
+    aplicarFiltros();
+  }
+
+  if (formCategoria) {
+    formCategoria.addEventListener("submit", function (e) {
+      e.preventDefault();
+      try {
+        var idEdicion = inputIdCategoria ? inputIdCategoria.value.trim() : "";
+        var nombre = inputNombreCategoria ? inputNombreCategoria.value.trim() : "";
+        var modalidad = selectModalidadBase ? selectModalidadBase.value : "Venta";
+        var descripcion = inputDescripcionCategoria ? inputDescripcionCategoria.value.trim() : "";
+
+        if (nombre.length < 2) {
+          mostrarMensajeCrud("Ingresa un nombre de categoría válido.", "error");
+          return;
+        }
+        if (descripcion.length < 5) {
+          mostrarMensajeCrud("Ingresa una descripción breve para la categoría.", "error");
+          return;
+        }
+
+        var categorias = obtenerCategorias();
+        if (idEdicion) {
+          categorias = categorias.map(function (item) {
+            if (item.id === idEdicion) {
+              return {
+                id: item.id,
+                nombre: nombre,
+                modalidad: modalidad,
+                descripcion: descripcion
+              };
+            }
+            return item;
+          });
+          guardarCategorias(categorias);
+          limpiarFormularioCrud();
+          refrescarTodoCategorias();
+          mostrarMensajeCrud("Categoría actualizada correctamente.", "exito");
+        } else {
+          var nuevaCat = {
+            id: "cat-" + Date.now(),
+            nombre: nombre,
+            modalidad: modalidad,
+            descripcion: descripcion
+          };
+          categorias.push(nuevaCat);
+          guardarCategorias(categorias);
+          limpiarFormularioCrud();
+          refrescarTodoCategorias();
+          mostrarMensajeCrud("Nueva categoría creada correctamente.", "exito");
+        }
+      } catch (error) {
+        console.error("Error al guardar categoría:", error);
+        mostrarMensajeCrud("Ocurrió un error al guardar la categoría.", "error");
+      }
+    });
+  }
+
+  if (btnCancelarEdicion) {
+    btnCancelarEdicion.addEventListener("click", limpiarFormularioCrud);
   }
 
   if (selCategoria) selCategoria.addEventListener("change", aplicarFiltros);
@@ -115,32 +419,22 @@
   if (inpBusqueda) inpBusqueda.addEventListener("input", aplicarFiltros);
 
   if (btnReset) {
-    btnReset.addEventListener("click", () => {
-      selCategoria.value = "todas";
-      selArea.value = "todas";
-      inpBusqueda.value = "";
+    btnReset.addEventListener("click", function () {
+      if (selCategoria) selCategoria.value = "todas";
+      if (selArea) selArea.value = "todas";
+      if (inpBusqueda) inpBusqueda.value = "";
       aplicarFiltros();
       cambiarVistaPestana("categorias");
     });
   }
 
-  document.querySelectorAll(".tarjeta-categoria-interactiva").forEach((tarjeta) => {
-    tarjeta.addEventListener("click", () => {
-      const catElegida = tarjeta.getAttribute("data-cat-tarjeta");
-      if (selCategoria) {
-        selCategoria.value = selCategoria.value === catElegida ? "todas" : catElegida;
-      }
-      aplicarFiltros();
-    });
-  });
-
-  botonesPestana.forEach((boton) => {
-    boton.addEventListener("click", () => {
+  botonesPestana.forEach(function (boton) {
+    boton.addEventListener("click", function () {
       cambiarVistaPestana(boton.getAttribute("data-vista"));
     });
   });
 
-  actualizarContadoresCategorias();
+  refrescarTodoCategorias();
   cambiarVistaPestana("categorias");
   mostrarLibros(librosCatalogo);
-})();
+});

@@ -1,3 +1,5 @@
+// Modulo de ventas y entregas de libros. Ricardo Rivas Maldonado
+
 const formulario = document.getElementById('formulario');
 const idInput = document.getElementById('id');
 const tipo = document.getElementById('transaccion-tipo');

@@ -6,18 +6,27 @@ document.addEventListener("DOMContentLoaded", function () {
       id: "cat-venta",
       nombre: "Venta",
       modalidad: "Venta",
+      maxEjemplares: 10,
+      prioridad: "Media",
+      activa: true,
       descripcion: "Libros a precio accesible entre miembros de la comunidad."
     },
     {
       id: "cat-donacion",
       nombre: "Donación",
       modalidad: "Donación",
+      maxEjemplares: 15,
+      prioridad: "Alta",
+      activa: true,
       descripcion: "Ejemplares cedidos de forma gratuita para fomentar la lectura."
     },
     {
       id: "cat-intercambio",
       nombre: "Intercambio",
       modalidad: "Intercambio",
+      maxEjemplares: 8,
+      prioridad: "Alta",
+      activa: true,
       descripcion: "Trueque directo de libros entre lectores de la misma zona."
     }
   ];
@@ -59,13 +68,16 @@ document.addEventListener("DOMContentLoaded", function () {
   var inputIdCategoria = document.getElementById("id-categoria-edicion");
   var inputNombreCategoria = document.getElementById("input-nombre-categoria");
   var selectModalidadBase = document.getElementById("select-modalidad-base");
+  var inputMaxEjemplares = document.getElementById("input-max-ejemplares");
+  var radiosPrioridad = document.querySelectorAll('input[name="prioridadCategoria"]');
   var inputDescripcionCategoria = document.getElementById("input-descripcion-categoria");
+  var checkCategoriaActiva = document.getElementById("check-categoria-activa");
   var mensajeCrudCategoria = document.getElementById("mensaje-crud-categoria");
   var btnGuardarCategoria = document.getElementById("btn-guardar-categoria");
   var btnCancelarEdicion = document.getElementById("btn-cancelar-edicion-categoria");
   var cuerpoTablaCategorias = document.getElementById("cuerpo-tabla-categorias");
 
-  // Menú móvil en esta vista
+  // Menú móvil
   var botonMenuMovil = document.getElementById("boton-menu-movil");
   var menuNavegacion = document.getElementById("menu-navegacion");
   if (botonMenuMovil && menuNavegacion) {
@@ -79,6 +91,27 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!mensajeCrudCategoria) return;
     mensajeCrudCategoria.textContent = texto;
     mensajeCrudCategoria.className = "mensaje-feedback " + (tipo || "exito");
+  }
+
+  function obtenerPrioridadSeleccionada() {
+    for (var i = 0; i < radiosPrioridad.length; i++) {
+      if (radiosPrioridad[i].checked) {
+        return radiosPrioridad[i].value;
+      }
+    }
+    return "Media";
+  }
+
+  function establecerPrioridadSeleccionada(valor) {
+    var asignado = false;
+    radiosPrioridad.forEach(function (radio) {
+      var coincide = radio.value === valor;
+      radio.checked = coincide;
+      if (coincide) asignado = true;
+    });
+    if (!asignado && radiosPrioridad.length > 1) {
+      radiosPrioridad[1].checked = true;
+    }
   }
 
   function obtenerCategorias() {
@@ -120,7 +153,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     categorias.forEach(function (cat) {
       var yaExiste = opciones.some(function (op) {
-        return op.value.toLowerCase() === cat.nombre.toLowerCase();
+        return op.label.toLowerCase() === cat.nombre.toLowerCase();
       });
       if (!yaExiste) {
         opciones.push({ value: cat.modalidad, label: cat.nombre });
@@ -155,7 +188,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var idContador = mapaIdsContadores[cat.modalidad] || "";
 
       tarjeta.innerHTML =
-        "<h4>" + cat.nombre + "</h4>" +
+        "<h3>" + cat.nombre + "</h3>" +
         "<p>" + cat.descripcion + "</p>" +
         '<span class="contador-libros-cat"' + (idContador ? ' id="' + idContador + '"' : "") + ">" +
         total + " " + (total === 1 ? "libro" : "libros") +
@@ -181,16 +214,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (categorias.length === 0) {
         cuerpoTablaCategorias.innerHTML =
-          '<tr><td colspan="4" style="text-align: center; color: #64748b; padding: 1.25rem;">No hay categorías registradas.</td></tr>';
+          '<tr><td colspan="5" style="text-align: center; color: #64748b; padding: 1.25rem;">No hay categorías registradas.</td></tr>';
         return;
       }
 
       categorias.forEach(function (cat) {
+        var maxEj = cat.maxEjemplares !== undefined ? cat.maxEjemplares : 5;
+        var prio = cat.prioridad || "Media";
+        var estadoTxt = cat.activa === false ? "Inactiva" : "Activa";
+
         var fila = document.createElement("tr");
         fila.innerHTML =
           "<td><strong>" + cat.nombre + "</strong></td>" +
           "<td>" + cat.descripcion + "</td>" +
           '<td><span class="etiqueta-libro">' + cat.modalidad + "</span></td>" +
+          "<td>Máx: " + maxEj + " | Prioridad: " + prio + " | " + estadoTxt + "</td>" +
           '<td><div class="acciones-fila-crud">' +
           '<button type="button" class="boton-secundario btn-editar-categoria" data-id="' + cat.id + '">Editar</button>' +
           '<button type="button" class="boton-peligro btn-eliminar-categoria" data-id="' + cat.id + '">Eliminar</button>' +
@@ -209,7 +247,12 @@ document.addEventListener("DOMContentLoaded", function () {
             if (inputIdCategoria) inputIdCategoria.value = encontrada.id;
             if (inputNombreCategoria) inputNombreCategoria.value = encontrada.nombre;
             if (selectModalidadBase) selectModalidadBase.value = encontrada.modalidad;
+            if (inputMaxEjemplares) {
+              inputMaxEjemplares.value = encontrada.maxEjemplares !== undefined ? encontrada.maxEjemplares : 5;
+            }
+            establecerPrioridadSeleccionada(encontrada.prioridad || "Media");
             if (inputDescripcionCategoria) inputDescripcionCategoria.value = encontrada.descripcion;
+            if (checkCategoriaActiva) checkCategoriaActiva.checked = encontrada.activa !== false;
             if (btnGuardarCategoria) btnGuardarCategoria.textContent = "Actualizar categoría";
             mostrarMensajeCrud('Editando "' + encontrada.nombre + '".', "exito");
           }
@@ -256,11 +299,38 @@ document.addEventListener("DOMContentLoaded", function () {
   function limpiarFormularioCrud() {
     if (formCategoria) formCategoria.reset();
     if (inputIdCategoria) inputIdCategoria.value = "";
+    establecerPrioridadSeleccionada("Media");
+    if (checkCategoriaActiva) checkCategoriaActiva.checked = true;
     if (btnGuardarCategoria) btnGuardarCategoria.textContent = "Guardar categoría";
     if (mensajeCrudCategoria) {
       mensajeCrudCategoria.textContent = "";
       mensajeCrudCategoria.className = "mensaje-feedback";
     }
+  }
+
+  function validarFormularioCrud(datos) {
+    if (datos.nombre.length < 2) {
+      return "El nombre de la categoría debe tener al menos 2 caracteres.";
+    }
+    if (!/^[A-Za-zÁÉÍÓÚáéíóúÑñ\s-]+$/.test(datos.nombre)) {
+      return "El nombre de la categoría solo puede contener letras, espacios y guiones.";
+    }
+    if (["Venta", "Donación", "Intercambio"].indexOf(datos.modalidad) === -1) {
+      return "Selecciona una modalidad válida.";
+    }
+    if (datos.maxEjemplares === "" || isNaN(datos.maxEjemplaresNum) || !Number.isInteger(datos.maxEjemplaresNum)) {
+      return "Ingresa un número entero válido para el límite de ejemplares.";
+    }
+    if (datos.maxEjemplaresNum < 1 || datos.maxEjemplaresNum > 20) {
+      return "El límite de ejemplares debe estar entre 1 y 20.";
+    }
+    if (["Alta", "Media", "Baja"].indexOf(datos.prioridad) === -1) {
+      return "Selecciona un nivel de prioridad válido.";
+    }
+    if (datos.descripcion.length < 5) {
+      return "La descripción debe tener al menos 5 caracteres.";
+    }
+    return null;
   }
 
   function mostrarLibros(lista) {
@@ -362,14 +432,23 @@ document.addEventListener("DOMContentLoaded", function () {
         var idEdicion = inputIdCategoria ? inputIdCategoria.value.trim() : "";
         var nombre = inputNombreCategoria ? inputNombreCategoria.value.trim() : "";
         var modalidad = selectModalidadBase ? selectModalidadBase.value : "Venta";
+        var maxEjemplaresRaw = inputMaxEjemplares ? inputMaxEjemplares.value.trim() : "";
+        var maxEjemplaresNum = Number(maxEjemplaresRaw);
+        var prioridad = obtenerPrioridadSeleccionada();
         var descripcion = inputDescripcionCategoria ? inputDescripcionCategoria.value.trim() : "";
+        var activa = checkCategoriaActiva ? Boolean(checkCategoriaActiva.checked) : true;
 
-        if (nombre.length < 2) {
-          mostrarMensajeCrud("Ingresa un nombre de categoría válido.", "error");
-          return;
-        }
-        if (descripcion.length < 5) {
-          mostrarMensajeCrud("Ingresa una descripción breve para la categoría.", "error");
+        var errorValidacion = validarFormularioCrud({
+          nombre: nombre,
+          modalidad: modalidad,
+          maxEjemplares: maxEjemplaresRaw,
+          maxEjemplaresNum: maxEjemplaresNum,
+          prioridad: prioridad,
+          descripcion: descripcion
+        });
+
+        if (errorValidacion) {
+          mostrarMensajeCrud(errorValidacion, "error");
           return;
         }
 
@@ -381,6 +460,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 id: item.id,
                 nombre: nombre,
                 modalidad: modalidad,
+                maxEjemplares: maxEjemplaresNum,
+                prioridad: prioridad,
+                activa: activa,
                 descripcion: descripcion
               };
             }
@@ -395,6 +477,9 @@ document.addEventListener("DOMContentLoaded", function () {
             id: "cat-" + Date.now(),
             nombre: nombre,
             modalidad: modalidad,
+            maxEjemplares: maxEjemplaresNum,
+            prioridad: prioridad,
+            activa: activa,
             descripcion: descripcion
           };
           categorias.push(nuevaCat);

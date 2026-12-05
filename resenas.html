@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="author" content="Nathaly Reyes Orellana" />
-  <title>Reseñas y Recomendaciones | LibroVecino</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Nathaly Reyes Orellana">
+  <title>Communy-Books | Reseñas y Recomendaciones</title>
 
-  <link rel="stylesheet" href="css/estilos.css" />
-  <link rel="icon" href="img/resenas.png" />
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" href="img/libros.png">
 
   <style>
     /* Estilos internos */
@@ -282,7 +281,6 @@
     }
   </style>
 </head>
-
 <body data-pagina="resenas">
 
   <header id="encabezado-principal">
@@ -292,8 +290,13 @@
         <span>LibroVecino</span>
       </a>
 
-      <button type="button" id="boton-menu-movil" class="boton-secundario" aria-expanded="false"
-        aria-controls="menu-navegacion">
+      <button
+        type="button"
+        id="boton-menu-movil"
+        class="boton-secundario"
+        aria-expanded="false"
+        aria-controls="menu-navegacion"
+      >
         Menú
       </button>
 
@@ -301,10 +304,8 @@
         <ul class="lista-menu">
           <li><a href="index.html" class="enlace-nav" data-seccion="inicio">Inicio</a></li>
           <li><a href="catalogo.html" class="enlace-nav" data-seccion="catalogo">Libros Disponibles</a></li>
-          <li><a href="categorias.html" class="enlace-nav" data-seccion="categorias">Categorías y Doc.</a></li>
-          <li><a href="donaciones.html" class="enlace-nav" data-seccion="donaciones">Donaciones e Intercambios</a></li>
+          <li><a href="publicar.html" class="enlace-nav" data-seccion="publicar">Publicar / Donar</a></li>
           <li><a href="resenas.html" class="enlace-nav activo" data-seccion="resenas">Reseñas</a></li>
-          <li><a href="ventas.html" class="enlace-nav" data-seccion="ventas">Ventas</a></li>
         </ul>
       </nav>
 
@@ -335,7 +336,7 @@
       </div>
 
       <!-- Controles de filtro por valoración y búsqueda -->
-      <div id="controles-filtro-resenas" class="barra-filtros" aria-label="Filtros de reseñas">
+      <div id="controles-filtro-resenas" class="barra-filtros">
         <div id="botones-valoracion" class="grupo-botones-estrellas" role="group" aria-label="Filtrar por estrellas">
           <button type="button" class="boton-filtro-estrella activo" data-valoracion="todas">Todas</button>
           <button type="button" class="boton-filtro-estrella" data-valoracion="5">5 &#9733;</button>
@@ -355,7 +356,12 @@
           </select>
 
           <label for="input-buscar-resena" class="oculto">Buscar reseña</label>
-          <input type="search" id="input-buscar-resena" name="buscarResena" placeholder="Buscar libro o lector..." />
+          <input
+            type="search"
+            id="input-buscar-resena"
+            name="buscarResena"
+            placeholder="Buscar libro o lector..."
+          >
 
           <button type="button" id="btn-limpiar-filtros" class="boton-secundario">Limpiar</button>
         </div>
@@ -371,15 +377,13 @@
         <h2 style="margin-top: 0; color: #0f172a;">Recomendaciones destacadas del mes</h2>
         <ul class="lista-pasos" style="margin-bottom: 0;">
           <li><strong>Lectura ágil para intercambio:</strong> novelas cortas y cuentos de autores latinoamericanos.</li>
-          <li><strong>Textos académicos y divulgación:</strong> revisa el estado del ejemplar y el comentario del lector
-            anterior.</li>
-          <li><strong>¿Ya terminaste un libro?</strong> Registra tu reseña en el formulario inferior para ayudar a otros
-            vecinos.</li>
+          <li><strong>Textos académicos y divulgación:</strong> revisa el estado del ejemplar y el comentario del lector anterior.</li>
+          <li><strong>¿Ya terminaste un libro?</strong> Registra tu reseña en el formulario inferior para ayudar a otros vecinos.</li>
         </ul>
       </aside>
     </section>
 
-    <hr />
+    <hr>
 
     <!-- PARTE 2: CRUD con JavaScript -->
     <section id="sec-crud-resenas" class="caja-resenas seccion-resenas-modulo" aria-labelledby="titulo-form-resena">
@@ -391,29 +395,29 @@
           <div id="alerta-exito-crud" class="mensaje-exito-crud" role="status"></div>
 
           <form id="form-crud-resenas" novalidate>
-            <input type="hidden" id="campo-id-resena" name="idResena" />
+            <input type="hidden" id="campo-id-resena" name="idResena">
 
             <div class="grupo-campo-crud">
               <label for="campo-titulo-libro">1. Título del libro</label>
-              <input type="text" id="campo-titulo-libro" name="tituloLibro" placeholder="Ej. Cien años de soledad" />
+              <input type="text" id="campo-titulo-libro" name="tituloLibro" placeholder="Ej. Cien años de soledad">
               <span id="error-titulo-libro" class="error-campo-texto"></span>
             </div>
 
             <div class="grupo-campo-crud">
               <label for="campo-autor-libro">2. Autor del libro</label>
-              <input type="text" id="campo-autor-libro" name="autorLibro" placeholder="Ej. Gabriel García Márquez" />
+              <input type="text" id="campo-autor-libro" name="autorLibro" placeholder="Ej. Gabriel García Márquez">
               <span id="error-autor-libro" class="error-campo-texto"></span>
             </div>
 
             <div class="grupo-campo-crud">
               <label for="campo-lector-resena">3. Nombre del lector</label>
-              <input type="text" id="campo-lector-resena" name="lectorResena" placeholder="Ej. Valeria Mendoza" />
+              <input type="text" id="campo-lector-resena" name="lectorResena" placeholder="Ej. Valeria Mendoza">
               <span id="error-lector-resena" class="error-campo-texto"></span>
             </div>
 
             <div class="grupo-campo-crud">
               <label for="campo-valoracion-resena">4. Valoración (número entero del 1 al 5)</label>
-              <input type="number" id="campo-valoracion-resena" name="valoracionResena" placeholder="Ej. 5" />
+              <input type="number" id="campo-valoracion-resena" name="valoracionResena" placeholder="Ej. 5">
               <span id="error-valoracion-resena" class="error-campo-texto"></span>
             </div>
 
@@ -432,28 +436,32 @@
             <div class="grupo-campo-crud">
               <span><strong>6. Estado físico del ejemplar</strong></span>
               <div class="grupo-radios-crud" role="radiogroup" aria-label="Estado físico del ejemplar">
-                <label><input type="radio" name="estadoEjemplar" value="Excelente" /> Excelente</label>
-                <label><input type="radio" name="estadoEjemplar" value="Bueno" /> Bueno</label>
-                <label><input type="radio" name="estadoEjemplar" value="Regular" /> Regular</label>
+                <label><input type="radio" name="estadoEjemplar" value="Excelente"> Excelente</label>
+                <label><input type="radio" name="estadoEjemplar" value="Bueno"> Bueno</label>
+                <label><input type="radio" name="estadoEjemplar" value="Regular"> Regular</label>
               </div>
               <span id="error-estado-ejemplar" class="error-campo-texto"></span>
             </div>
 
             <div class="grupo-campo-crud">
               <label for="campo-fecha-resena">7. Fecha de reseña (AAAA-MM-DD)</label>
-              <input type="date" id="campo-fecha-resena" name="fechaResena" />
+              <input type="date" id="campo-fecha-resena" name="fechaResena">
               <span id="error-fecha-resena" class="error-campo-texto"></span>
             </div>
 
             <div class="grupo-campo-crud">
               <label for="campo-comentario-resena">8. Comentario de la reseña</label>
-              <textarea id="campo-comentario-resena" name="comentarioResena" rows="3"
-                placeholder="Escribe tu opinión sobre el libro o el estado del ejemplar..."></textarea>
+              <textarea
+                id="campo-comentario-resena"
+                name="comentarioResena"
+                rows="3"
+                placeholder="Escribe tu opinión sobre el libro o el estado del ejemplar..."
+              ></textarea>
               <span id="error-comentario-resena" class="error-campo-texto"></span>
             </div>
 
             <div class="fila-checkbox-crud">
-              <input type="checkbox" id="campo-recomienda-libro" name="recomiendaLibro" checked />
+              <input type="checkbox" id="campo-recomienda-libro" name="recomiendaLibro" checked>
               <label for="campo-recomienda-libro" style="font-weight: 500; margin: 0;">
                 Recomiendo este libro a otros lectores de la comunidad
               </label>
@@ -480,7 +488,6 @@
     </div>
   </footer>
 
-  <script src="javascript/resenas.js"></script>
+  <script src="javascript/paginas/resenas.js"></script>
 </body>
-
 </html>

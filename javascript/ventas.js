@@ -1,10 +1,10 @@
-
 const formulario = document.getElementById('formulario');
 const idInput = document.getElementById('id');
 const tipo = document.getElementById('transaccion-tipo');
 const libro = document.getElementById('transaccion-libro');
 const cliente = document.getElementById('transaccion-cliente');
 const fecha = document.getElementById('transaccion-fecha');
+const filtroEstado = document.getElementById('filtro-estado');
 const precio = document.getElementById('transaccion-precio');
 const entrega = document.getElementById('transaccion-entrega');
 const estado = document.getElementById('transaccion-estado');
@@ -43,6 +43,7 @@ document.getElementById('btnCancelar').addEventListener('click', function () {
 
 formulario.addEventListener('submit', guardar);
 buscador.addEventListener('input', buscar);
+filtroEstado.addEventListener('change', buscar);
 libro.addEventListener('input', validarLibro);
 cliente.addEventListener('input', validarCliente);
 tipo.addEventListener('change', validarTipo);
@@ -81,8 +82,20 @@ function validarCliente() {
 function validarFecha() {
     return validar('fecha', fecha.value !== '' && new Date(fecha.value + 'T00:00:00') <= new Date(), 'Ingrese una fecha válida que no sea futura.');
 }
+function precioEsValido() {
+    const valor = precio.value.trim();
+    const importe = Number(valor);
+
+    return /^\d+(\.\d{1,2})?$/.test(valor) &&
+        importe >= 0.01 &&
+        importe <= 1000;
+}
 function validarPrecio() {
-    return validar('precio', precio.value !== '' && Number(precio.value) > 0 && Number(precio.value) <= 1000, 'Ingrese un precio entre $0.01 y $100.');
+    return validar(
+        'precio',
+        precioEsValido(),
+        'Ingrese un precio entre $0.01 y $1000, con máximo dos decimales.'
+    );
 }
 function validarMetodo() {
     return validar('metodo', document.querySelector('input[name="metodo"]:checked') !== null, 'Seleccione un método de pago.');
@@ -103,9 +116,10 @@ function calcularTotal() {
     if (entrega.value === 'domicilio') costo = 2.50;
     if (entrega.value === 'interprovincial') costo = 5;
     let total = 0;
-    if (Number(precio.value) > 0 && Number(precio.value) <= 1000) {
+    if (precioEsValido()) {
         total = Number((Number(precio.value) + costo).toFixed(2));
     }
+    
     document.getElementById('trans-total').textContent = '$' + total.toFixed(2);
     return total;
 }
@@ -181,10 +195,25 @@ function actualizarTabla(lista) {
 // BUSCAR
 function buscar() {
     const texto = buscador.value.trim().toLowerCase();
-    actualizarTabla(transacciones.filter(t => t.libro.toLowerCase().includes(texto) || t.cliente.toLowerCase().includes(texto)));
+    const estadoSeleccionado = filtroEstado.value;
+
+    const resultados = transacciones.filter(function (transaccion) {
+        const coincideTexto =
+            transaccion.libro.toLowerCase().includes(texto) ||
+            transaccion.cliente.toLowerCase().includes(texto);
+
+        const coincideEstado =
+            estadoSeleccionado === '' ||
+            transaccion.estado === estadoSeleccionado;
+
+        return coincideTexto && coincideEstado;
+    });
+
+    actualizarTabla(resultados);
 }
 
 // EDITAR
+
 function editar(id) {
     const t = transacciones.find(registro => registro.id === id);
     if (!t) return;

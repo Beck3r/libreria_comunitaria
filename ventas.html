@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Ricardo Anibal Rivas Maldonado">
+    <title>Ventas y entregas | LibroVecino</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/ventas.css">
+    <link rel="icon" href="img/venta.png">
+    <style>
+        .pagina-ventas .tarjeta-panel { 
+            margin-bottom: 1.5rem; 
+        }
+        .venta-entregas .venta-entrega-tarjeta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            background-color: #f1f5f9;
+            gap: 0.75rem;
+            padding: 1.25rem;
+            border-width: 1px;
+        }
+
+        .venta-entregas .venta-entrega-tarjeta h3,
+        .venta-entregas .venta-entrega-tarjeta p {
+            margin: 0;
+        }
+
+        .venta-entregas .venta-entrega-tarjeta p {
+            line-height: 1.5;
+            color: #334155;
+        }
+
+        .venta-entregas .venta-precio {
+            margin-top: auto;
+            padding: 0.3rem 0.7rem;
+            border-radius: 999px;
+            color: #115e59;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        .venta-puntos-encuentro {
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--color-borde);
+        }
+
+        .venta-puntos-encuentro > h3 {
+            margin: 0 0 0.5rem;
+        }
+
+        .venta-punto-horario {
+            margin-top: auto;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            background-color: #e2e8f0;
+            color: #1e293b;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .venta-puntos-encuentro .venta-entrega-tarjeta h4 {
+            margin: 0;
+        }
+    </style>
+
+    <script src="javascript/inicio-funcionalidades.js" defer></script>
+    <script src="javascript/ventas.js" defer></script>
+</head>
+
+<body class="pagina-ventas" data-pagina="ventas">
+  <header id="encabezado-principal">
+    <div class="contenedor-nav">
+      <a href="index.html" class="marca-sitio" data-tipo="marca">
+        <span class="icono-marca" style="color: #f59e0b; font-weight: 800;">&#9733;</span>
+        <span>LibroVecino</span>
+      </a>
+
+      <button
+        type="button"
+        id="boton-menu-movil"
+        class="boton-secundario"
+        aria-expanded="false"
+        aria-controls="menu-navegacion"
+      >
+        Menú
+      </button>
+
+        <nav id="menu-navegacion" class="menu" aria-label="Navegación principal">
+            <ul class="lista-menu">
+                <li><a href="index.html" class="enlace-nav" data-seccion="inicio">Inicio</a></li>
+                <li><a href="catalogo.html" class="enlace-nav" data-seccion="catalogo">Libros Disponibles</a></li>
+                <li><a href="categorias.html" class="enlace-nav" data-seccion="categorias">Categorías y Doc.</a></li>
+                <li><a href="donaciones.html" class="enlace-nav" data-seccion="donaciones">Donaciones e Intercambios</a></li>
+                <li><a href="resenas.html" class="enlace-nav" data-seccion="resenas">Reseñas</a></li>
+                <li><a href="ventas.html" class="enlace-nav activo" data-seccion="ventas">Ventas</a></li>
+            </ul>
+        </nav>
+
+        <div id="estado-usuario-header" class="estado-usuario" style="display: flex; align-items: center; gap: 0.5rem;">
+            <span id="etiqueta-usuario-actual">Invitado</span>
+        </div>
+    </div>
+  </header>
+
+    <main class="contenedor-principal">
+        <section class="seccion-bienvenida">
+            <h1 id="titulo-bienvenida" style="margin-top: 0; color: #0f172a;">Ventas y entregas</h1>
+            <p style="text-align: left;">
+                Encuentra libros usados a precios accesibles,
+                conecta con otros lectores y elige la modalidad
+                de entrega que mejor se adapte a tus necesidades.
+            </p>
+        </section>
+
+        <section class="tarjeta-panel Funcionamiento">
+            <h2 id="titulo-ventas">Ventas de Libros</h2>
+            <p>Adquiere tu próxima lectura en tres sencillos pasos.</p>
+
+        <div class="venta-pasos">
+            <article class="venta-paso">
+                <span class="venta-paso-numero">01</span>
+                <h3>Elige tu libro</h3>
+                <p>
+                    Explora nuestro catálogo y selecciona
+                    el libro que deseas adquirir.
+                </p>
+            </article>
+
+            <article class="venta-paso">
+                <span class="venta-paso-numero">02</span>
+                <h3>Coordina el pago</h3>
+                <p>
+                    Acuerda con el vendedor el método de pago
+                    y la modalidad de entrega.
+                </p>
+            </article>
+
+            <article class="venta-paso">
+                <span class="venta-paso-numero">03</span>
+                <h3>Recibe tu libro</h3>
+                <p>
+                    Comprueba el estado del libro y confirma
+                    que lo has recibido correctamente.
+                </p>
+            </article>
+        </div>
+
+        </section>
+
+        <section class="tarjeta-panel Entrega">
+
+            <h2>Modalidades de entrega</h2>
+            <p>Elige la alternativa que más se ajuste a ti</p>
+
+            <div class="venta-entregas">
+
+                <article class="venta-entrega-tarjeta">
+                    <h3>Punto de encuentro</h3>
+                    <p>
+                        Coordina un lugar público y seguro
+                        para recibir el libro directamente
+                        del vendedor.
+                    </p>
+                    <span class="venta-precio">Gratis</span>
+                </article>
+
+                <article class="venta-entrega-tarjeta">
+                    <h3>Entrega a domicilio</h3>
+                    <p>
+                        Recibe el libro en una dirección
+                        previamente acordada con el vendedor.
+                    </p>
+                    <span class="venta-precio">$2.50</span>
+                </article>
+
+                <article class="venta-entrega-tarjeta">
+                    <h3>Envío interprovincial</h3>
+                    <p>
+                        Solicita el envío de tu libro a otra
+                        ciudad mediante un servicio de transporte.
+                    </p>
+                    <span class="venta-precio">$5.00</span>
+
+                </article>
+
+            </div>
+
+            <p class="venta-nota" style="margin-top: 15px;">Los costos de entrega son referenciales</p>
+
+            <div class="venta-puntos-encuentro">
+                <h3>Puntos de encuentro recomendados</h3>
+                <p>Para entregas gratuitas dentro de Guayaquil, sugerimos estos espacios concurridos.</p>
+
+                <div class="venta-entregas">
+                    <article class="venta-entrega-tarjeta">
+                        <h4>Ciudadela Universitaria.</h4>
+                        <p>Plazoleta principal.</p>
+                        <span class="venta-punto-horario">Lun – Sab · 08:00 a 19:00</span>
+                    </article>
+
+                    <article class="venta-entrega-tarjeta">
+                        <h4>Centros Comerciales</h4>
+                        <p>Patio de Comida.</p>
+                        <span class="venta-punto-horario">Lun – Sab · 08:30 a 18:00</span>
+                    </article>
+
+                    <article class="venta-entrega-tarjeta">
+                        <h4>Cafeterías</h4>
+                        <p>Zona abierta con alta afluencia ideal para revisar el libro.</p>
+                        <span class="venta-punto-horario">Lun – Sáb · 09:00 a 17:00</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="tarjeta-panel venta-seguridad">
+            <h2>Recomendaciones para comprar de forma segura</h2>
+
+            <ul class="venta-recomendaciones">
+                <li>Revisa las valoraciones y reseñas del vendedor.</li>
+                <li>Solicita fotografías del estado actual del libro.</li>
+                <li>Acuerda el precio y las condiciones antes de pagar.</li>
+                <li>Elige lugares públicos para entregas presenciales.</li>
+                <li>Conserva los comprobantes de las transacciones.</li>
+            </ul>
+        </section>
+
+        <section class="tarjeta-panel ventas-preguntas">
+            <h2>Preguntas frecuentes sobre ventas y entregas</h2>
+
+            <div class="pregunta">
+                <button type="button" class="pregunta-boton">¿Qué hago si el libro no coincide con la descripción?</button>
+                <div class="respuesta">
+                    <p>En entregas presenciales, revisa el ejemplar antes de entregar el dinero. 
+                        Si el libro presenta daños no reportados (páginas faltantes o humedad), puedes cancelar la compra sin penalización.</p>
+                </div>
+            </div>
+
+            <div class="pregunta">
+                <button type="button" class="pregunta-boton">¿La plataforma cobra comisión por vender libros usados?</button>
+                <div class="respuesta">
+                    <p>No. La Librería Comunitaria es un proyecto sin fines de lucro que conecta directamente a lectores y estudiantes; el 100% del valor acordado pertenece al vendedor.</p>
+                </div>
+            </div>
+
+            <div class="pregunta">
+                <button type="button" class="pregunta-boton">¿Puedo cambiar un libro en lugar de comprarlo?</button>
+                <div class="respuesta">
+                    <p>Sí. Muchos usuarios aceptan trueques por libros de valor o temática similar. Indícalo al contactar al propietario o revisa la sección de Donaciones e Intercambios.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tarjeta-panel venta-gestion">
+
+            <h2>Gestiona tus transacciones</h2>
+            <p>Registra nuevas ventas, consulta tu historial y administra el estado de las entregas.</p>
+            <a href="crud/transacciones.html" class="boton-principal">Gestionar transacciones</a>
+
+        </section>
+
+    
+    </main>
+  <footer id="pie-pagina">
+    <div class="contenedor-footer">
+      <p>LibroVecino &mdash; Plataforma Comunitaria de Intercambio, Venta y Donación de Libros.</p>
+    </div>
+  </footer>
+</body>
+</html>

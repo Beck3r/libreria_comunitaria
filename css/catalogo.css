@@ -1,0 +1,324 @@
+
+/* =========================================================
+   ESTILOS CSS COMPARTIDOS - LIBRERÍA COMUNITARIA
+   Autor: Ricardo León Santana
+   ========================================================= */
+
+/* 2. SELECTORES GENERALES */
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.5;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--color-borde);
+    margin: 1rem auto;
+    max-width: 1100px;
+}
+
+/* 3. ENCABEZADO Y NAVEGACIÓN */
+
+.barra-superior {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.marca-sitio,
+.marca-sitio:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.enlace-nav {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    color: #e2e8f0;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.enlace-nav:hover,
+.enlace-nav.activo {
+    background-color: var(--color-primario);
+    color: #ffffff;
+}
+
+.navegacion-principal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.navegacion-principal a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radio-borde);
+}
+
+.navegacion-principal a:hover {
+    background-color: var(--color-primario);
+}
+
+
+/* 4. BARRA DE FILTROS */
+
+.barra-filtros {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+.barra-filtros label {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.barra-filtros input,
+.barra-filtros select {
+    margin: 0;
+    vertical-align: middle;
+}
+
+
+/* 5. CATÁLOGO DE LIBROS */
+.grid-catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+}
+
+.tarjeta-libro {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+[data-vista="compacta"] .tarjeta-libro {
+    padding: 0.65rem 0.85rem;
+    background-color: #f8fafc;
+}
+
+/* 6. FORMULARIOS */
+.formulario-libro {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    background-color: var(--color-superficie);
+    padding: 1.25rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+}
+
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.campo-grupo label {
+    font-size: 0.92rem;
+    color: var(--color-texto);
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    font-size: 0.95rem;
+    background-color: #ffffff;
+    color: var(--color-texto);
+    max-width: 100%;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+select:focus {
+    outline: 2px solid var(--color-primario);
+    outline-offset: 1px;
+    border-color: var(--color-primario);
+}
+
+.acciones-formulario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+#errores-formulario {
+    color: var(--color-error);
+    font-weight: bold;
+}
+
+
+/* 7. BOTONES */
+.btn-principal{
+    background-color: var(--color-primario);
+    color: #ffffff;
+    border: 1px solid transparent;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-principal:hover {
+    background-color: var(--color-primario-oscuro);
+}
+
+.btn-secundario {
+    background-color: #e2e8f0;
+    color: var(--color-texto);
+    border: 1px solid var(--color-borde);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-secundario:hover {
+    background-color: #cbd5e1;
+}
+
+.boton-peligro {
+    background-color: #fee2e2;
+    color: var(--color-peligro);
+    border: 1px solid #fca5a5;
+    padding: 0.55rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.boton-peligro:hover {
+    background-color: #fecaca;
+}
+
+.boton-control {
+    background-color: #1e293b;
+    color: #ffffff;
+    border: 1px solid #475569;
+    padding: 0.4rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+button[data-accion="siguiente"] {
+    border-color: var(--color-acento);
+}
+
+.etiqueta-destacado {
+    align-self: flex-start;
+    background-color: rgba(255, 255, 255, 0.16);
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.etiqueta-modalidad {
+    display: inline-block;
+    width: fit-content;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+/* 8. TABLA DEL CRUD */
+.tabla-contenedor {
+    overflow-x: auto;
+    margin-top: 1.5rem;
+}
+
+.tabla-catalogo {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-superficie);
+}
+
+.tabla-catalogo th,
+.tabla-catalogo td {
+    border: 1px solid var(--color-borde);
+    padding: 0.65rem 0.75rem;
+    text-align: left;
+    font-size: 0.92rem;
+}
+
+.tabla-catalogo th {
+    background-color: var(--color-primario);
+    color: #ffffff;
+}
+
+
+/* 12. PIE DE PÁGINA */
+#pie-pagina {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    padding: 1.5rem 1.25rem;
+    margin-top: 2.5rem;
+}
+
+#pie-pagina p {
+    margin: 0;
+}
+
+/* 13. RESPONSIVIDAD */
+@media (max-width: 720px) {
+
+    .barra-superior {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navegacion-principal {
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .formulario-libro {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-catalogo {
+        grid-template-columns: 1fr;
+    }
+}
